@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'atelier du prompt</title>
+<meta name="description" content="Un parcours interactif pour apprendre à transformer une demande vague en consigne utile pour une IA générative — module M1A, Parcours Référent·e IA.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#contenu-principal">Aller au contenu principal</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <p class="site-header__eyebrow">Module M1A · Parcours Référent·e IA</p>
+    <h1 class="site-header__title">L'atelier du prompt</h1>
+    <p class="site-header__subtitle">Transformer une demande vague en consigne utile pour une IA</p>
+  </div>
+</header>
+
+<nav class="stepper" aria-label="Progression dans l'atelier">
+  <ol class="stepper__list" id="stepper-list">
+    <li class="stepper__item">
+      <button type="button" class="stepper__button" data-goto="1" aria-current="step">
+        <span class="stepper__number">1</span>
+        <span class="stepper__label">Accueil</span>
+      </button>
+    </li>
+    <li class="stepper__item">
+      <button type="button" class="stepper__button" data-goto="2">
+        <span class="stepper__number">2</span>
+        <span class="stepper__label">Observer</span>
+      </button>
+    </li>
+    <li class="stepper__item">
+      <button type="button" class="stepper__button" data-goto="3">
+        <span class="stepper__number">3</span>
+        <span class="stepper__label">Construire</span>
+      </button>
+    </li>
+    <li class="stepper__item">
+      <button type="button" class="stepper__button" data-goto="4">
+        <span class="stepper__number">4</span>
+        <span class="stepper__label">Défi</span>
+      </button>
+    </li>
+    <li class="stepper__item">
+      <button type="button" class="stepper__button" data-goto="5">
+        <span class="stepper__number">5</span>
+        <span class="stepper__label">Réutiliser</span>
+      </button>
+    </li>
+  </ol>
+  <div class="stepper__progress-track" aria-hidden="true">
+    <div class="stepper__progress-fill" id="progress-fill"></div>
+  </div>
+</nav>
+
+<main id="contenu-principal">
+
+  <!-- ============================================================ -->
+  <!-- ÉTAPE 1 — ACCUEIL                                             -->
+  <!-- ============================================================ -->
+  <section class="step" id="step-1" data-step="1" aria-labelledby="step-1-title">
+    <div class="step__inner">
+      <h2 id="step-1-title">Bienvenue dans l'atelier</h2>
+      <p class="lead">Une demande précise donne une réponse plus utile, fait gagner du temps et consomme moins d'énergie qu'une demande vague. Ça se travaille — et ça se pratique ici, en quelques minutes.</p>
+
+      <div class="callout callout--warning" role="note">
+        <span class="callout__icon" aria-hidden="true">⚠️</span>
+        <p><strong>Important :</strong> une réponse bien formulée n'est pas forcément exacte. Vérifiez toujours les informations, les sources et l'adéquation pédagogique avant de l'utiliser avec vos élèves.</p>
+      </div>
+
+      <h3 class="section-title">Les 4 ingrédients d'un bon prompt</h3>
+      <ol class="ingredients-row" aria-label="Les quatre ingrédients de base d'un prompt">
+        <li class="ingredients-row__item">
+          <span class="ingredients-row__word">Rôle</span>
+          <span class="ingredients-row__question">Quelle posture pour l'IA ?</span>
+        </li>
+        <li class="ingredients-row__item">
+          <span class="ingredients-row__word">Tâche</span>
+          <span class="ingredients-row__question">Que doit-elle faire ?</span>
+        </li>
+        <li class="ingredients-row__item">
+          <span class="ingredients-row__word">Contraintes</span>
+          <span class="ingredients-row__question">Quel cadre respecter ?</span>
+        </li>
+        <li class="ingredients-row__item">
+          <span class="ingredients-row__word">Format</span>
+          <span class="ingredients-row__question">Sous quelle forme ?</span>
+        </li>
+      </ol>
+      <p class="muted small">Pour une demande plus complète, le contexte devient une 5<sup>e</sup> partie à part entière — vous le découvrirez à l'étape « Construire ».</p>
+
+      <fieldset class="situation-picker">
+        <legend class="section-title">Dans quel contexte souhaitez-vous utiliser une IA aujourd'hui ?</legend>
+        <p class="muted small">Ce choix n'est pas obligatoire : il sert juste à personnaliser quelques exemples plus loin.</p>
+        <div class="situation-picker__grid" id="situation-grid" role="radiogroup" aria-label="Contexte d'utilisation">
+          <button type="button" class="situation-card" data-situation="preparer" role="radio" aria-checked="false">
+            <span class="situation-card__icon" aria-hidden="true">🧑‍🏫</span>
+            <span>Préparer une activité</span>
+          </button>
+          <button type="button" class="situation-card" data-situation="differencier" role="radio" aria-checked="false">
+            <span class="situation-card__icon" aria-hidden="true">🧩</span>
+            <span>Différencier un support</span>
+          </button>
+          <button type="button" class="situation-card" data-situation="evaluation" role="radio" aria-checked="false">
+            <span class="situation-card__icon" aria-hidden="true">📝</span>
+            <span>Créer une évaluation</span>
+          </button>
+          <button type="button" class="situation-card" data-situation="reformuler" role="radio" aria-checked="false">
+            <span class="situation-card__icon" aria-hidden="true">✂️</span>
+            <span>Résumer ou reformuler un texte</span>
+          </button>
+          <button type="button" class="situation-card" data-situation="communiquer" role="radio" aria-checked="false">
+            <span class="situation-card__icon" aria-hidden="true">💬</span>
+            <span>Communiquer avec les élèves ou les parents</span>
+          </button>
+          <button type="button" class="situation-card" data-situation="autre" role="radio" aria-checked="false">
+            <span class="situation-card__icon" aria-hidden="true">🔍</span>
+            <span>Autre situation</span>
+          </button>
+        </div>
+      </fieldset>
+
+      <div class="step__actions step__actions--start">
+        <button type="button" class="btn btn--primary btn--large" id="btn-start">Commencer l'atelier →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- ÉTAPE 2 — OBSERVER UNE DEMANDE VAGUE                          -->
+  <!-- ============================================================ -->
+  <section class="step" id="step-2" data-step="2" hidden aria-labelledby="step-2-title">
+    <div class="step__inner">
+      <h2 id="step-2-title">Observer une demande vague</h2>
+      <p class="lead">Voici une consigne telle qu'un collègue pourrait la taper rapidement dans une IA :</p>
+
+      <blockquote class="prompt-sample">« Fais-moi une activité sur le changement climatique pour ma classe de 4e secondaire. J'aimerais qu'elle aide les élèves à comprendre les causes principales du phénomène. »</blockquote>
+
+      <p>Cette demande précise déjà deux ou trois choses. Voici le genre de réponse que l'on obtient souvent : l'IA utilise ce qu'on lui a donné, et comble le reste par des choix génériques.</p>
+
+      <div class="ai-bubble" aria-label="Exemple de réponse simulée d'une IA">
+        <p class="ai-bubble__tag">Réponse simulée — pas une vraie IA</p>
+        <p>Voici une activité sur le changement climatique, adaptée à des élèves de 4e secondaire et construite autour de la compréhension des causes principales du phénomène :</p>
+        <ol>
+          <li>Introduction : présentation des grandes causes du changement climatique (effet de serre, activités humaines…).</li>
+          <li>Activité : les élèves analysent un document ou une courte vidéo sur le sujet.</li>
+          <li>Mise en commun : discussion collective pour vérifier la compréhension des causes.</li>
+          <li>Conclusion : synthèse des points essentiels à retenir.</li>
+        </ol>
+        <p>Cette activité peut être organisée selon le temps dont vous disposez et adaptée avec les ressources disponibles dans votre classe.</p>
+      </div>
+
+      <fieldset class="missing-picker">
+        <legend class="section-title">D'après vous, qu'est-ce qui manque à cette demande ?</legend>
+        <p class="muted small">Cochez les ingrédients qui vous semblent absents, puis cliquez sur « Vérifier mes réponses ».</p>
+
+        <div class="missing-item">
+          <label class="missing-item__label">
+            <input type="checkbox" class="missing-checkbox" data-missing="role">
+            <span>Le rôle de l'IA</span>
+          </label>
+        </div>
+        <div class="missing-item">
+          <label class="missing-item__label">
+            <input type="checkbox" class="missing-checkbox" data-missing="tache">
+            <span>La tâche demandée</span>
+          </label>
+        </div>
+        <div class="missing-item">
+          <label class="missing-item__label">
+            <input type="checkbox" class="missing-checkbox" data-missing="contraintes">
+            <span>Les contraintes (durée, niveau, effectif…)</span>
+          </label>
+        </div>
+        <div class="missing-item">
+          <label class="missing-item__label">
+            <input type="checkbox" class="missing-checkbox" data-missing="format">
+            <span>Le format souhaité</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="step__actions">
+        <button type="button" class="btn btn--primary" id="btn-check-missing">Vérifier mes réponses</button>
+      </div>
+
+      <div class="ocrcf-analysis-box" id="missing-result" aria-live="polite" hidden></div>
+
+      <div class="callout callout--info" role="note">
+        <span class="callout__icon" aria-hidden="true">💡</span>
+        <p>Il n'existe pas une seule bonne formulation : plusieurs demandes différentes peuvent donner de bons résultats. L'objectif est d'ajouter les précisions qui comptent réellement pour vous.</p>
+      </div>
+
+      <h3 class="section-title">Comparer deux formulations</h3>
+      <p class="muted small">Deux collègues ont complété cette même demande, chacun à sa manière.</p>
+      <div class="compare-grid">
+        <div class="compare-card">
+          <p class="compare-card__label">Version A</p>
+          <p>« Agis comme un conseiller pédagogique en sciences. Propose une activité de 50 minutes sur le changement climatique pour ma classe de 4e secondaire (24 élèves), avec un vocabulaire accessible. Présente la réponse sous la forme d'un tableau (étapes, durée, matériel). »</p>
+        </div>
+        <div class="compare-card">
+          <p class="compare-card__label">Version B</p>
+          <p>« Pour ma classe de 4e secondaire qui n'a jamais abordé le changement climatique, propose une activité de découverte active d'environ 50 minutes, avec peu de matériel. Donne-moi 3 variantes possibles selon le temps disponible. »</p>
+        </div>
+      </div>
+      <details class="ingredient-field__help">
+        <summary>Qu'est-ce qu'on peut remarquer ?</summary>
+        <p class="muted small" style="margin-top:0.5rem">Les deux précisent le niveau et la durée. La version A soigne surtout le rôle et le format ; la version B mise sur des variantes pour s'adapter au temps réel disponible. Aucune des deux n'est « la » bonne réponse : elles répondent à des priorités différentes.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- ÉTAPE 3 — CONSTRUIRE UN PROMPT PAS À PAS                      -->
+  <!-- ============================================================ -->
+  <section class="step" id="step-3" data-step="3" hidden aria-labelledby="step-3-title">
+    <div class="step__inner">
+      <div class="step__header-row">
+        <div>
+          <h2 id="step-3-title">Construire un prompt, pas à pas</h2>
+          <p class="lead">Complétez les cinq sections ci-dessous. Pour un prompt détaillé, le contexte devient une rubrique à part, en plus des 4 ingrédients de base.</p>
+        </div>
+        <button type="button" class="btn btn--ghost" id="btn-fill-example">Exemple complété</button>
+      </div>
+
+      <div class="builder-layout">
+        <div class="builder-fields">
+
+          <fieldset class="ingredient-field" data-letter="R">
+            <legend><span class="ingredient-field__badge">R</span> Rôle</legend>
+            <label class="ingredient-field__question" for="field-role">Quelle posture souhaitez-vous donner à l'IA ?</label>
+            <textarea id="field-role" class="ingredient-field__textarea" rows="2" placeholder="Ex. : agis comme un enseignant de sciences expérimenté."></textarea>
+            <p class="ingredient-field__example"><strong>Exemple :</strong> « Agis comme un enseignant de sciences expérimenté en 2e secondaire. »</p>
+            <details class="ingredient-field__help">
+              <summary>Besoin d'une idée ?</summary>
+              <div class="chip-group" data-chips-for="field-role">
+                <button type="button" class="chip">Agis comme un instituteur expérimenté en langue française.</button>
+                <button type="button" class="chip">Agis comme un professeur de mathématiques habitué à la différenciation.</button>
+                <button type="button" class="chip">Adopte le ton d'une direction d'école qui écrit aux parents.</button>
+              </div>
+            </details>
+          </fieldset>
+
+          <fieldset class="ingredient-field" data-letter="C1">
+            <legend><span class="ingredient-field__badge">C</span> Contexte</legend>
+            <label class="ingredient-field__question" for="field-contexte">Quelles informations l'IA doit-elle connaître ?</label>
+            <textarea id="field-contexte" class="ingredient-field__textarea" rows="2" placeholder="Ex. : thème, matériel disponible, profil de la classe."></textarea>
+            <p class="ingredient-field__example"><strong>Exemple :</strong> « Thème : la digestion de l'amidon par l'amylase. Matériel : tubes à essai, eau iodée, empois d'amidon, bain-marie. Classe de 22 élèves, dont 3 en difficulté de lecture. »</p>
+            <details class="ingredient-field__help">
+              <summary>Besoin d'une idée ?</summary>
+              <div class="chip-group" data-chips-for="field-contexte">
+                <button type="button" class="chip">Classe de 6e primaire, 22 élèves, cours de français.</button>
+                <button type="button" class="chip">Groupe hétérogène avec quelques élèves à besoins spécifiques.</button>
+                <button type="button" class="chip">Notion déjà vue au cours précédent : à réactiver brièvement.</button>
+              </div>
+            </details>
+          </fieldset>
+
+          <fieldset class="ingredient-field" data-letter="T">
+            <legend><span class="ingredient-field__badge">T</span> Tâche</legend>
+            <label class="ingredient-field__question" for="field-tache">Que voulez-vous que l'IA fasse concrètement ?</label>
+            <textarea id="field-tache" class="ingredient-field__textarea" rows="2" placeholder="Ex. : rédiger une fiche de laboratoire guidée."></textarea>
+            <p class="ingredient-field__example"><strong>Exemple :</strong> « Rédige une fiche de laboratoire guidée pour mes élèves. »</p>
+            <details class="ingredient-field__help">
+              <summary>Besoin d'une idée ?</summary>
+              <div class="chip-group" data-chips-for="field-tache">
+                <button type="button" class="chip">Crée un questionnaire de compréhension sur un texte.</button>
+                <button type="button" class="chip">Adapte un document pour des élèves ayant besoin d'un langage plus accessible.</button>
+                <button type="button" class="chip">Construis une grille d'évaluation pour une production orale.</button>
+                <button type="button" class="chip">Rédige un courriel clair et bienveillant destiné à des parents.</button>
+              </div>
+            </details>
+          </fieldset>
+
+          <fieldset class="ingredient-field" data-letter="C2">
+            <legend><span class="ingredient-field__badge">C</span> Contraintes</legend>
+            <label class="ingredient-field__question" for="field-contraintes">Quelles conditions doivent être respectées ?</label>
+            <textarea id="field-contraintes" class="ingredient-field__textarea" rows="2" placeholder="Ex. : phrases courtes, consignes de sécurité en premier, une page maximum."></textarea>
+            <p class="ingredient-field__example"><strong>Exemple :</strong> « Phrases courtes, vocabulaire simple. Consignes de sécurité en premier. Une page maximum. »</p>
+            <details class="ingredient-field__help">
+              <summary>Besoin d'une idée ?</summary>
+              <div class="chip-group" data-chips-for="field-contraintes">
+                <button type="button" class="chip">Maximum 5 questions, niveau de langue simple.</button>
+                <button type="button" class="chip">Sans matériel numérique, en sous-groupes de deux.</button>
+                <button type="button" class="chip">Ton bienveillant, pas plus de 15 lignes.</button>
+              </div>
+            </details>
+          </fieldset>
+
+          <fieldset class="ingredient-field" data-letter="F">
+            <legend><span class="ingredient-field__badge">F</span> Format</legend>
+            <label class="ingredient-field__question" for="field-format">Sous quelle forme souhaitez-vous recevoir la réponse ?</label>
+            <textarea id="field-format" class="ingredient-field__textarea" rows="2" placeholder="Ex. : une fiche numérotée avec question de recherche, protocole et conclusion."></textarea>
+            <p class="ingredient-field__example"><strong>Exemple :</strong> « Sous la forme d'une fiche numérotée : question de recherche, hypothèse à compléter, protocole en étapes, tableau de résultats, conclusion à trous. »</p>
+            <details class="ingredient-field__help">
+              <summary>Besoin d'une idée ?</summary>
+              <div class="chip-group" data-chips-for="field-format">
+                <button type="button" class="chip">Sous la forme d'une liste à puces courte.</button>
+                <button type="button" class="chip">Sous la forme d'un questionnaire numéroté.</button>
+                <button type="button" class="chip">Sous la forme d'un tableau avec une colonne « points ».</button>
+              </div>
+            </details>
+          </fieldset>
+
+        </div>
+
+        <aside class="builder-preview" aria-labelledby="preview-title">
+          <h3 id="preview-title" class="section-title">Aperçu de votre prompt</h3>
+          <div class="builder-preview__box" id="live-preview" aria-live="polite">
+            <p class="muted small">Votre prompt apparaîtra ici au fur et à mesure que vous complétez les sections.</p>
+          </div>
+          <button type="button" class="btn btn--primary" id="btn-generate">Structurer en Markdown</button>
+
+          <div class="builder-final">
+            <label for="field-final-prompt" class="section-title section-title--small">Votre prompt final (modifiable)</label>
+            <textarea id="field-final-prompt" rows="8" placeholder="Cliquez sur « Structurer en Markdown » pour commencer, puis modifiez-le librement."></textarea>
+          </div>
+
+          <div class="step__actions">
+            <button type="button" class="btn btn--ghost" id="btn-analyze-step3">Analyser mon prompt</button>
+            <p class="muted small">Cette même grille d'analyse vous resservira au défi et à la dernière étape.</p>
+          </div>
+          <div class="ocrcf-analysis-box" id="step3-analysis-result" aria-live="polite" hidden></div>
+
+          <div class="markdown-info callout callout--info" role="note">
+            <span class="callout__icon" aria-hidden="true">✍️</span>
+            <div>
+              <p><strong>Pourquoi structurer en Markdown ?</strong> Le Markdown range un texte à l'aide de quelques symboles, sans mise en forme complexe. La plupart des IA génératives le reconnaissent et s'en servent pour mieux distinguer les parties de votre demande.</p>
+              <ul class="markdown-examples">
+                <li><code>## Titre</code> → un titre de section, par exemple <code>## Rôle</code></li>
+                <li><code>**mot**</code> → un texte <strong>en gras</strong></li>
+                <li><code>- élément</code> → une liste à puces</li>
+                <li><code>---</code> → un séparateur entre deux parties</li>
+              </ul>
+              <p class="muted small">Ce n'est pas une obligation : c'est un outil de clarté parmi d'autres, à utiliser si vous le trouvez utile.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- ÉTAPE 4 — DÉFI : TECHNIQUES ET AMÉLIORATION D'UN PROMPT       -->
+  <!-- ============================================================ -->
+  <section class="step" id="step-4" data-step="4" hidden aria-labelledby="step-4-title">
+    <div class="step__inner">
+      <h2 id="step-4-title">Défi : techniques et prompt à améliorer</h2>
+      <p class="lead">Trois techniques à connaître, puis un défi pour vous entraîner à repérer ce qui manque dans une demande vague écrite par quelqu'un d'autre.</p>
+
+      <h3 class="section-title">Trois techniques à connaître</h3>
+      <div class="technique-grid">
+        <div class="technique-card">
+          <h4>Zero-shot</h4>
+          <p>Une instruction claire, sans exemple. Simple et rapide pour une tâche courante.</p>
+          <p class="technique-card__example">« Explique ce qu'est un trou noir à des élèves de 13 ans, en 5 phrases. »</p>
+        </div>
+        <div class="technique-card">
+          <h4>Few-shot</h4>
+          <p>Un ou deux exemples d'abord, puis la demande : l'IA imite le format attendu.</p>
+          <p class="technique-card__example">Deux résumés donnés en exemple, puis : « Résume ce texte de la même façon. »</p>
+        </div>
+        <div class="technique-card">
+          <h4>Étape par étape</h4>
+          <p>Demander de raisonner étape par étape : utile pour un problème logique ou mathématique.</p>
+          <p class="technique-card__example">« Un train part de Paris à 14 h… Réfléchis étape par étape. »</p>
+        </div>
+      </div>
+
+      <fieldset class="techniques-check">
+        <legend class="section-title">À toi de reconnaître la technique</legend>
+        <p class="muted small">Pour chaque exemple, choisis la technique utilisée, puis clique sur « Vérifier ».</p>
+
+        <div class="technique-row" data-answer="zero-shot">
+          <p class="technique-row__prompt">« Explique ce qu'est un trou noir à des élèves de 13 ans, en 5 phrases. »</p>
+          <div class="technique-row__choices" role="group" aria-label="Choix de technique pour cet exemple">
+            <button type="button" class="technique-choice" data-choice="zero-shot" aria-pressed="false">Zero-shot</button>
+            <button type="button" class="technique-choice" data-choice="few-shot" aria-pressed="false">Few-shot</button>
+            <button type="button" class="technique-choice" data-choice="etapes" aria-pressed="false">Étape par étape</button>
+          </div>
+          <p class="technique-row__feedback"></p>
+        </div>
+
+        <div class="technique-row" data-answer="few-shot">
+          <p class="technique-row__prompt">« Texte : "Le caméléon change de couleur pour communiquer et se camoufler." Résumé : "Le caméléon change de couleur pour communiquer et survivre." Texte : "Le manchot vit en Antarctique et résiste au froid en se serrant contre les autres." Résumé : "Le manchot survit au froid grâce au groupe." Maintenant, résume ce texte de la même façon : "La pieuvre a neuf cerveaux et change de couleur pour se cacher." »</p>
+          <div class="technique-row__choices" role="group" aria-label="Choix de technique pour cet exemple">
+            <button type="button" class="technique-choice" data-choice="zero-shot" aria-pressed="false">Zero-shot</button>
+            <button type="button" class="technique-choice" data-choice="few-shot" aria-pressed="false">Few-shot</button>
+            <button type="button" class="technique-choice" data-choice="etapes" aria-pressed="false">Étape par étape</button>
+          </div>
+          <p class="technique-row__feedback"></p>
+        </div>
+
+        <div class="technique-row" data-answer="etapes">
+          <p class="technique-row__prompt">« Un train part de Paris à 14 h à 100 km/h. Un autre part de Lyon à 15 h à 150 km/h, dans l'autre sens. Paris et Lyon sont à 450 km. À quelle heure se croisent-ils ? Réfléchis étape par étape. »</p>
+          <div class="technique-row__choices" role="group" aria-label="Choix de technique pour cet exemple">
+            <button type="button" class="technique-choice" data-choice="zero-shot" aria-pressed="false">Zero-shot</button>
+            <button type="button" class="technique-choice" data-choice="few-shot" aria-pressed="false">Few-shot</button>
+            <button type="button" class="technique-choice" data-choice="etapes" aria-pressed="false">Étape par étape</button>
+          </div>
+          <p class="technique-row__feedback"></p>
+        </div>
+      </fieldset>
+      <div class="step__actions">
+        <button type="button" class="btn btn--primary" id="btn-check-techniques">Vérifier</button>
+      </div>
+
+      <h3 class="section-title">Défi : améliorer un prompt</h3>
+      <p class="muted small">Vous avez déjà testé la grille d'analyse à l'étape « Construire ». Choisissez un défi pour vous entraîner sur une demande écrite par quelqu'un d'autre.</p>
+
+      <div class="challenge-picker" id="challenge-picker" role="radiogroup" aria-label="Choix du défi">
+        <button type="button" class="challenge-card" data-challenge="1" role="radio" aria-checked="false">
+          <span class="challenge-card__number">Défi 1</span>
+          <span class="challenge-card__prompt">« Prépare une interrogation sur les fractions. »</span>
+        </button>
+        <button type="button" class="challenge-card" data-challenge="2" role="radio" aria-checked="false">
+          <span class="challenge-card__number">Défi 2</span>
+          <span class="challenge-card__prompt">« Explique la photosynthèse à mes élèves. »</span>
+        </button>
+        <button type="button" class="challenge-card" data-challenge="3" role="radio" aria-checked="false">
+          <span class="challenge-card__number">Défi 3</span>
+          <span class="challenge-card__prompt">« Fais une activité pour travailler l'orthographe. »</span>
+        </button>
+      </div>
+
+      <div class="challenge-workspace" id="challenge-workspace" hidden>
+        <p>Demande de départ : <blockquote class="prompt-sample prompt-sample--inline" id="challenge-original"></blockquote></p>
+
+        <label for="field-challenge-answer" class="section-title section-title--small">Votre version améliorée</label>
+        <textarea id="field-challenge-answer" rows="6" placeholder="Réécrivez la demande en y ajoutant ce qui manque : rôle, tâche, contraintes, format…"></textarea>
+
+        <div class="challenge-workspace__actions">
+          <button type="button" class="btn btn--primary" id="btn-analyze">Analyser mon prompt</button>
+          <button type="button" class="btn btn--ghost" id="btn-toggle-piste">Afficher une piste d'amélioration</button>
+        </div>
+
+        <div class="ocrcf-analysis-box" id="analysis-result" aria-live="polite" hidden></div>
+
+        <div class="piste-box" id="piste-box" hidden>
+          <p class="piste-box__label">Une piste d'amélioration possible (pas la seule bonne réponse) :</p>
+          <p id="piste-text"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- ÉTAPE 5 — RÉUTILISER ET GARDER UN REGARD CRITIQUE             -->
+  <!-- ============================================================ -->
+  <section class="step" id="step-5" data-step="5" hidden aria-labelledby="step-5-title">
+    <div class="step__inner">
+      <h2 id="step-5-title">Réutiliser et garder un regard critique</h2>
+
+      <div id="final-prompt-wrapper">
+        <label for="field-final-display" class="section-title section-title--small">Votre prompt final</label>
+        <textarea id="field-final-display" rows="8" readonly></textarea>
+
+        <p class="muted small markdown-preview-label" id="markdown-preview-label" hidden>Aperçu mis en forme (le Markdown ci-dessus, tel qu'une IA le rendrait) :</p>
+        <div class="markdown-preview" id="final-markdown-preview" hidden></div>
+
+        <div class="step__actions">
+          <button type="button" class="btn btn--ghost" id="btn-analyze-step5">Analyser mon prompt</button>
+        </div>
+        <div class="ocrcf-analysis-box" id="step5-analysis-result" aria-live="polite" hidden></div>
+
+        <div class="final-actions">
+          <button type="button" class="btn btn--primary" id="btn-copy">Copier le prompt</button>
+          <button type="button" class="btn btn--secondary" id="btn-download">Télécharger (.txt)</button>
+          <button type="button" class="btn btn--ghost" id="btn-restart">Recommencer</button>
+        </div>
+        <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+      </div>
+
+      <h3 class="section-title">Une réponse, ça s'ajuste</h3>
+      <p class="lead">Voici un prompt déjà bien construit, et la réponse qu'il a obtenue. La première réponse est souvent un brouillon : à vous de repérer ce qui ne colle pas.</p>
+
+      <blockquote class="prompt-sample" style="margin-bottom:0.6rem">« Agis comme la direction d'une école primaire. Rédige un courriel aux parents annonçant que la sortie scolaire de vendredi est reportée à la semaine suivante pour cause de météo. Ton rassurant, pas plus de 10 lignes, et termine par une question pratique à laquelle les parents doivent répondre. »</blockquote>
+
+      <div class="ai-bubble" aria-label="Exemple de réponse simulée d'une IA">
+        <p class="ai-bubble__tag">Réponse simulée — pas une vraie IA</p>
+        <p>Madame, Monsieur,</p>
+        <p>Nous vous informons par la présente que la sortie scolaire initialement planifiée ce vendredi est reportée, en raison de conditions météorologiques jugées défavorables par la direction de l'établissement. Une nouvelle date vous sera communiquée ultérieurement par voie de circulaire officielle. Nous vous remercions de votre compréhension face à cette décision qui vise avant tout à garantir la sécurité de tous les élèves dans le cadre de cette activité pédagogique extrascolaire.</p>
+        <p>Cordialement,<br>La direction</p>
+      </div>
+
+      <label for="field-iteration-answer" class="section-title section-title--small">Qu'ajusteriez-vous dans le prompt pour éviter ce problème ?</label>
+      <textarea id="field-iteration-answer" rows="4" placeholder="Qu'est-ce qui ne correspond pas à la consigne, et que changeriez-vous dans le prompt ?"></textarea>
+
+      <fieldset class="selfcheck" style="margin-top:0.9rem">
+        <legend class="section-title section-title--small">Avant de comparer avec la piste</legend>
+        <ul class="selfcheck">
+          <li><label><input type="checkbox" class="iteration-check"> J'ai repéré un écart concret avec une contrainte donnée (pas juste une préférence personnelle).</label></li>
+          <li><label><input type="checkbox" class="iteration-check"> J'ai proposé un ajustement précis à ajouter au prompt, pas seulement « être plus clair ».</label></li>
+          <li><label><input type="checkbox" class="iteration-check"> Je pourrais expliquer à un collègue pourquoi cet ajustement aiderait.</label></li>
+        </ul>
+      </fieldset>
+
+      <div class="step__actions">
+        <button type="button" class="btn btn--ghost" id="btn-toggle-iteration-piste">Afficher une piste</button>
+      </div>
+      <div class="piste-box" id="iteration-piste-box" hidden>
+        <p class="piste-box__label">Une piste possible (pas la seule bonne réponse) :</p>
+        <p>La réponse ignore deux contraintes : elle dépasse largement 10 lignes et ne pose aucune question pratique aux parents. Le prompt pourrait préciser : « Limite strictement la longueur à 10 lignes » et « Termine obligatoirement par une question fermée, par exemple sur la disponibilité pour la nouvelle date ». Le ton, lui, respecte bien la consigne « rassurant ».</p>
+      </div>
+
+      <div class="checklist-box">
+        <h3 class="section-title">Avant d'utiliser la réponse de l'IA</h3>
+        <ul class="checklist">
+          <li>
+            <label><input type="checkbox" class="checklist-item" data-check="relire"> Je relis et j'adapte la réponse à mes élèves et à mon contexte.</label>
+          </li>
+          <li>
+            <label><input type="checkbox" class="checklist-item" data-check="verifier"> Je vérifie les faits, les dates, les sources et les éventuelles erreurs.</label>
+          </li>
+          <li>
+            <label><input type="checkbox" class="checklist-item" data-check="donnees"> Je protège les données personnelles : je ne transmets pas d'informations identifiantes sur mes élèves.</label>
+          </li>
+          <li>
+            <label><input type="checkbox" class="checklist-item" data-check="regles"> Je respecte les règles de mon établissement et les droits d'auteur.</label>
+          </li>
+          <li>
+            <label><input type="checkbox" class="checklist-item" data-check="responsabilite"> Je reste responsable de la décision pédagogique finale.</label>
+          </li>
+        </ul>
+      </div>
+
+      <div class="callout callout--success" role="note">
+        <span class="callout__icon" aria-hidden="true">🌱</span>
+        <p>Un prompt utile est une conversation préparée : on précise son intention, puis on itère après avoir lu la réponse.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="bottom-nav">
+  <button type="button" class="btn btn--secondary" id="btn-prev">← Précédent</button>
+  <span class="bottom-nav__status" id="bottom-nav-status">Étape 1 sur 5</span>
+  <button type="button" class="btn btn--primary" id="btn-next">Suivant →</button>
+</div>
+
+<div class="modal-overlay" id="modal-overlay" hidden>
+  <div class="modal-box" role="alertdialog" aria-modal="true" aria-labelledby="modal-message">
+    <p id="modal-message"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn--secondary" id="modal-cancel">Annuler</button>
+      <button type="button" class="btn btn--primary" id="modal-confirm">Confirmer</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
