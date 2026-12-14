@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Générateur de signatures mail — Institut Sainte-Begge d'Andenne</title>
+<meta name="description" content="Créez votre signature mail officielle de l'Institut Sainte-Begge d'Andenne en quelques secondes.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#2B4C77; --navy-dark:#1E3657; --sky:#53C2EC; --sky-dark:#1F7FAE;
+    --cream:#FDFCF9; --bg:#F2F6FA; --line:#D9E2EC; --ink:#1F2A37; --muted:#5B6878;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+  h1,h2,h3{font-family:Lexend,"Source Sans 3",system-ui,sans-serif;line-height:1.2;margin:0}
+  a{color:var(--sky-dark)}
+  :focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+
+  /* En-tête */
+  header{background:var(--navy);color:#fff;border-bottom:5px solid var(--sky)}
+  .hdr{max-width:1120px;margin:0 auto;padding:26px 24px;display:flex;gap:20px;align-items:center}
+  .hdr img{width:72px;height:72px;flex:none}
+  .hdr h1{font-size:clamp(1.4rem,3vw,2rem);font-weight:700}
+  .hdr p{margin:6px 0 0;color:#D7E9F5;font-size:1rem}
+
+  main{max-width:1120px;margin:0 auto;padding:28px 24px 48px}
+  .grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;align-items:start}
+  @media (max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 1px 2px rgba(30,54,87,.05)}
+  .card h2{font-size:1.25rem;color:var(--navy);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .card h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--sky)}
+
+  /* Formulaire */
+  label{display:block;font-weight:700;font-size:.92rem;margin:14px 0 6px;color:var(--navy-dark)}
+  label:first-of-type{margin-top:0}
+  label small{font-weight:400;color:var(--muted)}
+  input,select{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--cream);color:var(--ink)}
+  input:focus,select:focus{border-color:var(--sky);outline:none;box-shadow:0 0 0 3px rgba(83,194,236,.25)}
+  .help{font-size:.85rem;color:var(--muted);margin:6px 0 0}
+  .reset{margin-top:18px;background:none;border:0;color:var(--muted);font:inherit;font-size:.88rem;text-decoration:underline;cursor:pointer;padding:0}
+
+  /* Aperçu */
+  .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;margin-bottom:14px;background:var(--cream)}
+  .seg button{border:0;background:none;font:inherit;font-size:.9rem;font-weight:600;padding:6px 14px;border-radius:999px;color:var(--muted);cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+  .mailbox{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .mailbar{background:#EEF2F6;padding:8px 14px;font-size:.82rem;color:var(--muted);border-bottom:1px solid var(--line)}
+  .mailbody{background:#fff;padding:20px 20px 26px;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;color:#222;transition:background .2s}
+  .mailbody .greet{margin:0 0 14px}
+  .mailbox.dark .mailbar{background:#2b2b2b;color:#aaa;border-color:#3a3a3a}
+  .mailbox.dark .mailbody{background:#1f1f1f;color:#e8e8e8}
+  .mailbox.dark .sig p,.mailbox.dark .sig span{color:#E4E8EE!important}
+  .mailbox.dark .sig a{color:#8FD6F2!important}
+
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .btn{font:inherit;font-weight:700;font-size:.95rem;padding:11px 18px;border-radius:10px;cursor:pointer;border:1.5px solid var(--navy);background:#fff;color:var(--navy)}
+  .btn:hover{background:#EAF3FA}
+  .btn.primary{background:var(--navy);color:#fff}
+  .btn.primary:hover{background:var(--navy-dark)}
+  .status{min-height:1.5em;margin:10px 0 0;font-weight:600;color:var(--sky-dark)}
+  .note{font-size:.88rem;color:var(--muted);margin:8px 0 0}
+
+  .warn{display:none;margin:0 0 16px;padding:12px 14px;border-radius:10px;background:#FFF5E5;border:1px solid #F3C77B;color:#7A4B00;font-size:.9rem}
+  .warn.on{display:block}
+
+  /* Installation */
+  .install{margin-top:24px}
+  .alert{background:#EAF7FD;border-left:4px solid var(--sky);padding:12px 14px;border-radius:8px;margin-bottom:18px}
+  [role=tablist]{display:flex;flex-wrap:wrap;gap:4px;border-bottom:2px solid var(--line);margin-bottom:18px}
+  [role=tab]{font:inherit;font-weight:600;background:none;border:0;padding:10px 14px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+  [role=tab][aria-selected="true"]{color:var(--navy);border-bottom-color:var(--sky)}
+  [role=tabpanel]{display:none}
+  [role=tabpanel].on{display:block}
+  [role=tabpanel] h3{font-size:1.05rem;color:var(--navy);margin:18px 0 8px}
+  [role=tabpanel] h3:first-child{margin-top:0}
+  ol{padding-left:1.3em;margin:0}
+  ol li{margin:4px 0}
+  kbd{font:600 .82rem/1 "Source Sans 3",sans-serif;background:var(--cream);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 6px}
+  code{background:#F0F3F7;border-radius:5px;padding:1px 5px;font-size:.88rem;word-break:break-all}
+
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 24px 32px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr">
+    <img id="hdrLogo" src="logo_ISBA_signature.png" alt="">
+    <div>
+      <h1>Générateur de signatures mail</h1>
+      <p>Institut Sainte-Begge d'Andenne — remplissez, copiez, collez : votre signature est prête.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <p class="warn" id="logoWarn" role="alert"></p>
+
+  <div class="grid">
+    <!-- Formulaire -->
+    <section class="card" aria-labelledby="hInfos">
+      <h2 id="hInfos">Vos informations</h2>
+      <form id="f" autocomplete="on">
+        <label for="nom">Prénom et nom</label>
+        <input id="nom" type="text" placeholder="Prénom Nom" autocomplete="name">
+
+        <label for="fonction">Fonction</label>
+        <input id="fonction" type="text" placeholder="Ex. : Professeur de sciences, Éducatrice…" autocomplete="organization-title">
+
+        <label for="impl">Implantation</label>
+        <select id="impl"></select>
+
+        <label for="tel">Téléphone</label>
+        <input id="tel" type="tel" autocomplete="tel">
+        <p class="help">Rempli automatiquement selon l'implantation. Écrivez-le comme il doit s'afficher : un numéro qui commence par 0 devient +32 pour le lien d'appel.</p>
+
+        <label for="mail">Adresse mail <small>(facultatif)</small></label>
+        <input id="mail" type="email" placeholder="p.nom@saintebegge.be" autocomplete="email">
+
+        <button type="button" class="reset" id="reset">Tout effacer</button>
+      </form>
+    </section>
+
+    <!-- Aperçu -->
+    <section class="card" aria-labelledby="hPrev">
+      <h2 id="hPrev">Aperçu</h2>
+      <div class="seg" role="group" aria-label="Thème de l'aperçu">
+        <button type="button" id="vLight" aria-pressed="true">Mode clair</button>
+        <button type="button" id="vDark" aria-pressed="false">Mode sombre</button>
+      </div>
+      <div class="mailbox" id="mailbox">
+        <div class="mailbar">Nouveau message</div>
+        <div class="mailbody">
+          <p class="greet">Bonjour,</p>
+          <p class="greet">Bien cordialement,</p>
+          <div id="preview" class="sig"></div>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn primary" id="copySig">Copier la signature</button>
+        <button type="button" class="btn" id="dlHtm">Télécharger le fichier .htm</button>
+        <button type="button" class="btn" id="copyTxt">Copier la version texte</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <p class="note">« Copier la signature » : pour coller dans Outlook ou Gmail. « Télécharger le fichier .htm » : uniquement pour Outlook classique, méthode 2. « Version texte » : pour l'application mobile.</p>
+    </section>
+  </div>
+
+  <!-- Installation -->
+  <section class="card install" aria-labelledby="hInst">
+    <h2 id="hInst">Installer la signature</h2>
+    <p class="alert"><strong>Avant tout :</strong> copiez la signature avec le bouton bleu foncé ci-dessus. Ne collez jamais du code HTML dans l'éditeur de signature : il s'afficherait tel quel.</p>
+
+    <div role="tablist" aria-label="Logiciels de messagerie">
+      <button role="tab" id="t1" aria-controls="p1">Outlook classique (Windows)</button>
+      <button role="tab" id="t2" aria-controls="p2">Nouvel Outlook / Outlook Web</button>
+      <button role="tab" id="t3" aria-controls="p3">Gmail</button>
+      <button role="tab" id="t4" aria-controls="p4">Smartphone</button>
+      <button role="tab" id="t5" aria-controls="p5">Logo et mode sombre</button>
+    </div>
+
+    <div role="tabpanel" id="p1" aria-labelledby="t1">
+      <h3>Méthode 1 — copier-coller (recommandée)</h3>
+      <ol>
+        <li>Cliquez sur <strong>Copier la signature</strong>.</li>
+        <li>Dans Outlook : <strong>Fichier › Options › Courrier › Signatures…</strong></li>
+        <li>Cliquez sur <strong>Nouveau</strong> et donnez un nom (ex. « Sainte-Begge »).</li>
+        <li>Cliquez dans la zone de modification puis <kbd>Ctrl</kbd> + <kbd>V</kbd>.</li>
+        <li>À droite, choisissez cette signature pour les <strong>nouveaux messages</strong> et pour les <strong>réponses/transferts</strong>.</li>
+        <li>Cliquez sur <strong>OK</strong> et envoyez-vous un mail de test.</li>
+      </ol>
+      <h3>Méthode 2 — dépôt du fichier (si le collage abîme la mise en page)</h3>
+      <ol>
+        <li>Dans Outlook, créez une signature vide nommée <strong>Sainte-Begge</strong>, puis fermez Outlook.</li>
+        <li>Cliquez sur <strong>Télécharger le fichier .htm</strong> : vous obtenez <code>Sainte-Begge.htm</code>.</li>
+        <li><kbd>Windows</kbd> + <kbd>R</kbd>, tapez <code>%APPDATA%\Microsoft\Signatures</code> puis <kbd>Entrée</kbd>.</li>
+        <li>Remplacez le fichier <code>Sainte-Begge.htm</code> existant par celui que vous venez de télécharger.</li>
+        <li>Rouvrez Outlook : la signature est en place.</li>
+      </ol>
+    </div>
+
+    <div role="tabpanel" id="p2" aria-labelledby="t2">
+      <h3>Nouvel Outlook (Windows) et Outlook Web (navigateur)</h3>
+      <ol>
+        <li>Cliquez sur <strong>Copier la signature</strong>.</li>
+        <li>Ouvrez <strong>Paramètres</strong> (roue dentée en haut à droite) <strong>› Comptes › Signatures</strong>.</li>
+        <li>Cliquez sur <strong>+ Nouvelle signature</strong> et donnez-lui un nom.</li>
+        <li>Cliquez dans la zone de texte puis <kbd>Ctrl</kbd> + <kbd>V</kbd> (<kbd>⌘</kbd> + <kbd>V</kbd> sur Mac).</li>
+        <li>Cliquez sur <strong>Enregistrer</strong>.</li>
+        <li>Sous <strong>Sélectionner les signatures par défaut</strong>, choisissez-la pour les nouveaux messages et les réponses, puis <strong>Enregistrer</strong>.</li>
+      </ol>
+      <p class="note">Le nouvel Outlook et Outlook Web partagent les mêmes signatures : une seule installation suffit. Ces versions n'acceptent pas la méthode par fichier.</p>
+    </div>
+
+    <div role="tabpanel" id="p3" aria-labelledby="t3">
+      <h3>Gmail (ordinateur)</h3>
+      <ol>
+        <li>Cliquez sur <strong>Copier la signature</strong>.</li>
+        <li>Dans Gmail : roue dentée <strong>› Voir tous les paramètres</strong>, onglet <strong>Général</strong>.</li>
+        <li>Descendez jusqu'à <strong>Signature</strong> et cliquez sur <strong>+ Créer</strong>. Donnez un nom.</li>
+        <li>Cliquez dans la zone de texte puis <kbd>Ctrl</kbd> + <kbd>V</kbd> (<kbd>⌘</kbd> + <kbd>V</kbd> sur Mac).</li>
+        <li>Sous <strong>Signature par défaut</strong>, choisissez-la pour les nouveaux messages et les réponses.</li>
+        <li>Tout en bas de la page : <strong>Enregistrer les modifications</strong>.</li>
+      </ol>
+    </div>
+
+    <div role="tabpanel" id="p4" aria-labelledby="t4">
+      <h3>Applications Outlook et Gmail sur smartphone</h3>
+      <p>Les applications mobiles n'acceptent qu'une signature en texte simple. Deux options :</p>
+      <ol>
+        <li>Cliquez sur <strong>Copier la version texte</strong>, envoyez-la-vous et collez-la dans <strong>Paramètres › Signature</strong> de l'application ;</li>
+        <li>ou laissez la signature mobile vide pour éviter une double signature.</li>
+      </ol>
+    </div>
+
+    <div role="tabpanel" id="p5" aria-labelledby="t5">
+      <h3>« Le logo ne s'affiche pas chez mon correspondant »</h3>
+      <p>Le logo est chargé depuis Internet. Certains logiciels le masquent tant que le destinataire n'a pas autorisé les images. Dans Outlook classique, vous pouvez demander à Outlook d'intégrer l'image dans chaque mail : vérifiez que la valeur suivante du registre est absente ou vaut 1, puis recollez la signature.</p>
+      <p><code>HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Common\MailSettings</code><br><code>Send Pictures With Document = 1</code></p>
+      <h3>Mode sombre</h3>
+      <p>En mode sombre, Outlook et Gmail éclaircissent eux-mêmes le bleu marine et le gris. Le logo garde son anneau clair et reste lisible sur les deux fonds. Le bouton « Mode sombre » de l'aperçu vous en donne une idée.</p>
+    </div>
+  </section>
+</main>
+
+<footer>Institut Sainte-Begge d'Andenne · Outil interne de création de signatures · Aucune donnée n'est envoyée : tout reste dans votre navigateur.</footer>
+
+<script>
+(() => {
+  /* =====================================================================
+     CONFIGURATION — tout ce qui est propre à l'école se modifie ici
+     ===================================================================== */
+  const CONFIG = {
+    ecole: "Institut Sainte-Begge d'Andenne",
+    site: "https://www.saintebegge.com",
+    siteLabel: "saintebegge.com",
+    // Laisser vide : le logo est cherché à côté de cette page (GitHub Pages).
+    // Sinon, indiquer une adresse absolue, ex. "https://esciences.github.io/signature-isba/logo_ISBA_signature.png"
+    logoUrl: "",
+    logoFichier: "logo_ISBA_signature.png",
+    implantations: [
+      { id: "chapitre", nom: "Site du Chapitre", adresse: "Place du Chapitre 12", cp: "5300 Andenne", tel: "085 84 14 70" },
+      { id: "pro",      nom: "Sainte-Begge Pro", adresse: "Avenue Roi Albert 137-139", cp: "5300 Andenne", tel: "085 84 21 44" },
+      { id: "cefa",     nom: "CEFA",             adresse: "Avenue Roi Albert 136", cp: "5300 Andenne", tel: "085 27 42 10" }
+    ],
+    // Réseaux sociaux : laisser la liste vide pour masquer la ligne.
+    // Exemple : { nom: "Facebook", url: "https://www.facebook.com/..." }
+    reseaux: [],
+    nomFichierHtm: "Sainte-Begge"
+  };
+
+  /* Couleurs de la charte (extraites du logo) */
+  const C = { navy: "#2B4C77", sky: "#53C2EC", link: "#1F7FAE", grey: "#4A5568" };
+
+  /* Logo de secours (aperçu uniquement, si l'image en ligne n'est pas joignable) */
+  const LOGO_PREVIEW = "data:image/png;base64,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";
+
+  /* ===================================================================== */
+  const $ = id => document.getElementById(id);
+  const F = ["nom", "fonction", "impl", "tel", "mail"];
+  const STORE = "sigISBA";
+  const IMPL = CONFIG.implantations;
+  const LOGO_URL = CONFIG.logoUrl || new URL(CONFIG.logoFichier, location.href).href;
+  const logoIsPublic = /^https?:\/\//.test(LOGO_URL) && !/^https?:\/\/(localhost|127\.|\[::1\])/.test(LOGO_URL);
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const telHref = t => { let d = t.replace(/[^\d+]/g, ""); if (d.startsWith("00")) d = "+" + d.slice(2); else if (d.startsWith("0")) d = "+32" + d.slice(1); return d; };
+  const implById = id => IMPL.find(i => i.id === id) || IMPL[0];
+  const mapsUrl = i => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`${CONFIG.ecole}, ${i.adresse}, ${i.cp}`);
+
+  /* Remplit la liste des implantations */
+  $("impl").innerHTML = IMPL.map(i => `<option value="${i.id}">${esc(i.nom)}</option>`).join("");
+
+  /* ---------- Signature HTML (tableaux + styles en ligne = compatible Outlook) ---------- */
+  function sig(v, img) {
+    const i = implById(v.impl);
+    const nom = esc(v.nom.trim() || "Prénom Nom");
+    const fn = v.fonction.trim(), mail = v.mail.trim(), tel = v.tel.trim();
+    const P = (style, html) => `<p style="margin:0; ${style}">${html}</p>`;
+    const dot = `&nbsp;&middot;&nbsp;`;
+
+    const sub = [];
+    if (fn) sub.push(esc(fn));
+    if (mail) sub.push(`<a href="mailto:${esc(mail)}" style="color:${C.link}; text-decoration:none;">${esc(mail)}</a>`);
+    const subLine = sub.length ? P(`margin-top:2px; font-size:13px; line-height:18px; color:${C.link};`, sub.join(dot)) : "";
+
+    const telPart = tel ? `<a href="tel:${esc(telHref(tel))}" style="color:${C.grey}; text-decoration:none;">${esc(tel)}</a>${dot}` : "";
+
+    const res = CONFIG.reseaux.filter(r => r.nom && r.url);
+    const resLine = res.length
+      ? P("margin-top:8px; font-size:12px; line-height:17px;",
+          res.map(r => `<a href="${esc(r.url)}" style="color:${C.link}; text-decoration:none; font-weight:bold;">${esc(r.nom)}</a>`)
+             .join(`<span style="color:${C.sky};">${dot}</span>`))
+      : "";
+
+    return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse; font-family:'Segoe UI', Arial, Helvetica, sans-serif; max-width:480px;"><tr>`
+      + `<td width="80" valign="top" style="width:80px; padding:2px 16px 0 0; vertical-align:top;">`
+      + `<a href="${CONFIG.site}" style="text-decoration:none;"><img src="${img}" width="64" height="64" alt="Logo de l'${esc(CONFIG.ecole)}" style="display:block; width:64px; height:64px; border:0; outline:none;"></a></td>`
+      + `<td valign="top" style="vertical-align:top; padding:0 0 0 16px; border-left:3px solid ${C.sky};">`
+      + P(`font-size:16px; line-height:20px; font-weight:bold; color:${C.navy};`, nom)
+      + subLine
+      + P(`margin-top:10px; font-size:13px; line-height:18px; font-weight:bold; color:${C.navy};`, esc(CONFIG.ecole))
+      + P(`margin-top:2px; font-size:12px; line-height:17px; color:${C.grey};`,
+          `<a href="${esc(mapsUrl(i))}" style="color:${C.grey}; text-decoration:none;">${esc(i.nom)}${dot}${esc(i.adresse)}${dot}${esc(i.cp)}</a>`)
+      + P(`margin-top:2px; font-size:12px; line-height:17px; color:${C.grey};`,
+          `${telPart}<a href="${CONFIG.site}" style="color:${C.navy}; text-decoration:none; font-weight:bold;">${esc(CONFIG.siteLabel)}</a>`)
+      + resLine
+      + `</td></tr></table>`;
+  }
+
+  /* Version texte (smartphones) */
+  function sigText(v) {
+    const i = implById(v.impl);
+    const lines = [v.nom.trim() || "Prénom Nom"];
+    const sub = [v.fonction.trim(), v.mail.trim()].filter(Boolean).join(" · ");
+    if (sub) lines.push(sub);
+    lines.push(CONFIG.ecole, `${i.nom} · ${i.adresse} · ${i.cp}`);
+    lines.push([v.tel.trim(), CONFIG.siteLabel].filter(Boolean).join(" · "));
+    return lines.join("\n");
+  }
+
+  /* ---------- État du formulaire ---------- */
+  let telTouched = false;
+  const vals = () => Object.fromEntries(F.map(k => [k, $(k).value]));
+  const blank = () => ({ nom: "", fonction: "", impl: IMPL[0].id, tel: IMPL[0].tel, mail: "", telTouched: false });
+
+  function render() {
+    $("preview").innerHTML = sig(vals(), LOGO_URL);
+    fallback($("preview").querySelector("img"));
+    try { localStorage.setItem(STORE, JSON.stringify({ ...vals(), telTouched })); } catch (e) {}
+  }
+  function fallback(img) {
+    if (!img) return;
+    const f = () => { img.onerror = null; img.src = LOGO_PREVIEW; };
+    img.onerror = f;
+    if (img.complete && img.naturalWidth === 0) f();
+  }
+  function fill(p) {
+    if (!IMPL.some(i => i.id === p.impl)) p.impl = IMPL[0].id;
+    F.forEach(k => $(k).value = p[k] ?? "");
+    telTouched = !!p.telTouched;
+    render();
+  }
+
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(STORE)); } catch (e) {}
+  fill(saved && typeof saved === "object" ? { ...blank(), ...saved } : blank());
+
+  F.forEach(k => { $(k).addEventListener("input", render); $(k).addEventListener("change", render); });
+  $("tel").addEventListener("input", () => { telTouched = $("tel").value.trim() !== ""; });
+  $("impl").addEventListener("change", () => {
+    // Le numéro suit l'implantation tant que la personne ne l'a pas personnalisé
+    const isStandard = IMPL.some(i => i.tel === $("tel").value.trim());
+    if (!telTouched || isStandard) { $("tel").value = implById($("impl").value).tel; telTouched = false; }
+    render();
+  });
+  $("f").addEventListener("submit", e => e.preventDefault());
+  $("reset").addEventListener("click", () => { fill(blank()); $("nom").focus(); say("Formulaire remis à zéro."); });
+
+  /* ---------- Messages ---------- */
+  const say = t => { $("status").textContent = t; clearTimeout(say.t); say.t = setTimeout(() => $("status").textContent = "", 6000); };
+
+  /* ---------- Copie ---------- */
+  async function copyRich(html, text) {
+    // 1) Sélection d'un bloc éditable : la méthode qui colle le mieux dans Outlook
+    const box = document.createElement("div");
+    box.contentEditable = "true";
+    box.style.cssText = "position:fixed;left:-9999px;top:0;background:#fff;color:#000";
+    box.innerHTML = html;
+    document.body.appendChild(box);
+    const r = document.createRange(); r.selectNodeContents(box);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    s.removeAllRanges(); box.remove();
+    if (ok) return true;
+    // 2) API presse-papiers moderne
+    try {
+      await navigator.clipboard.write([new ClipboardItem({
+        "text/html": new Blob([html], { type: "text/html" }),
+        "text/plain": new Blob([text], { type: "text/plain" })
+      })]);
+      return true;
+    } catch (e) { return false; }
+  }
+  async function copyText(t) {
+    try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+    const ta = document.createElement("textarea"); ta.value = t; ta.style.cssText = "position:fixed;left:-9999px";
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    ta.remove(); return ok;
+  }
+
+  $("copySig").addEventListener("click", async () => {
+    const v = vals();
+    if (!v.nom.trim()) { say("Indiquez d'abord votre prénom et votre nom."); $("nom").focus(); return; }
+    const ok = await copyRich(sig(v, LOGO_URL), sigText(v));
+    say(ok ? "Signature copiée ! Collez-la dans votre messagerie avec Ctrl + V."
+           : "Le navigateur a bloqué la copie : sélectionnez l'aperçu à la souris puis Ctrl + C.");
+  });
+
+  $("copyTxt").addEventListener("click", async () => {
+    say(await copyText(sigText(vals())) ? "Version texte copiée." : "Le navigateur a bloqué la copie.");
+  });
+
+  $("dlHtm").addEventListener("click", () => {
+    const v = vals();
+    if (!v.nom.trim()) { say("Indiquez d'abord votre prénom et votre nom."); $("nom").focus(); return; }
+    const doc = `<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta http-equiv="Content-Type" content="text/html; charset=utf-8">\n<title>Signature - ${esc(v.nom.trim())}</title>\n</head>\n<body>\n${sig(v, LOGO_URL)}\n</body>\n</html>\n`;
+    const blob = new Blob(["﻿" + doc], { type: "text/html;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = CONFIG.nomFichierHtm + ".htm";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    say(`Fichier ${CONFIG.nomFichierHtm}.htm téléchargé (méthode 2 d'Outlook classique).`);
+  });
+
+  /* ---------- Aperçu clair / sombre ---------- */
+  function view(dark) {
+    $("mailbox").classList.toggle("dark", dark);
+    $("vLight").setAttribute("aria-pressed", !dark);
+    $("vDark").setAttribute("aria-pressed", dark);
+  }
+  $("vLight").addEventListener("click", () => view(false));
+  $("vDark").addEventListener("click", () => view(true));
+
+  /* ---------- Onglets d'installation ---------- */
+  const tabs = [...document.querySelectorAll("[role=tab]")];
+  function sel(t) {
+    tabs.forEach(x => {
+      const on = x === t;
+      x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
+      $(x.getAttribute("aria-controls")).classList.toggle("on", on);
+    });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => sel(t));
+    t.addEventListener("keydown", e => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+      sel(n); n.focus();
+    });
+  });
+  sel(tabs[0]);
+
+  /* ---------- Contrôle du logo en ligne ---------- */
+  fallback($("hdrLogo"));
+  const warn = msg => { $("logoWarn").innerHTML = msg; $("logoWarn").classList.add("on"); };
+  if (!logoIsPublic) {
+    warn("<strong>Mode test :</strong> cette page n'est pas ouverte depuis Internet. Le logo des signatures copiées ne s'affichera pas chez vos correspondants. Utilisez la version publiée sur GitHub Pages.");
+  } else {
+    const probe = new Image();
+    probe.onerror = () => warn(`<strong>Logo introuvable en ligne</strong> à l'adresse <code>${esc(LOGO_URL)}</code>. Vérifiez que le fichier <code>${esc(CONFIG.logoFichier)}</code> est bien publié à côté de cette page.`);
+    probe.src = LOGO_URL;
+  }
+})();
+</script>
+</body>
+</html>
