@@ -8,11 +8,18 @@ Petit outil web (une seule page HTML, aucune dépendance) qui permet à chaque m
 | --- | --- |
 | `index.html` | Le générateur (formulaire, aperçu clair/sombre, copie, téléchargement `.htm`, guide d'installation) |
 | `logo_ISBA_signature.png` | Logo allégé (240 × 240 px, ±8 Ko) inséré dans les signatures |
+| `separateur.png` | Barre verticale arrondie (dégradé bleu ciel → bleu marine) placée entre le logo et le texte |
 | `favicon.png` | Icône de l'onglet du navigateur |
+
+## La signature
+
+Logo centré à gauche, barre arrondie en dégradé, puis nom, fonction, nom de l'école en petites capitales, implantation, et coordonnées alignées avec des étiquettes (TÉL, GSM, MAIL, WEB). Le GSM et le mail sont facultatifs : leur ligne disparaît s'ils sont vides.
+
+La barre arrondie est une image : c'est la seule façon d'obtenir des bouts arrondis dans Outlook classique, qui ignore `border-radius`.
 
 ## Mise en ligne sur GitHub Pages
 
-1. Créez un dépôt (ex. `signature-isba`) et déposez-y les trois fichiers, à la racine.
+1. Créez un dépôt (ex. `signature-isba`) et déposez-y les fichiers, à la racine.
 2. **Settings › Pages** › Source : *Deploy from a branch* › branche `main`, dossier `/ (root)` › **Save**.
 3. Après une minute, l'outil est en ligne à l'adresse `https://<compte>.github.io/signature-isba/`.
 
@@ -25,6 +32,7 @@ Le logo est cherché automatiquement à côté de `index.html` : rien à régler
 Tout se règle dans le bloc `CONFIG` en haut du script de `index.html` :
 
 - `implantations` : nom, adresse et téléphone de chaque site (Site du Chapitre, Sainte-Begge Pro, CEFA) ;
+- `labelGsm` : étiquette du second numéro (« GSM » par défaut) ;
 - `reseaux` : liste vide par défaut (ligne masquée). Exemple : `{ nom: "Facebook", url: "https://www.facebook.com/..." }` ;
 - `logoUrl` : à remplir seulement pour héberger le logo ailleurs (adresse absolue) ;
 - `site`, `siteLabel`, `nomFichierHtm`.
