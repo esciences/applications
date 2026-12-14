@@ -54,7 +54,8 @@
   .mailbody .greet{margin:0 0 14px}
   .mailbox.dark .mailbar{background:#2b2b2b;color:#aaa;border-color:#3a3a3a}
   .mailbox.dark .mailbody{background:#1f1f1f;color:#e8e8e8}
-  .mailbox.dark .sig p,.mailbox.dark .sig span{color:#E4E8EE!important}
+  .mailbox.dark .sig p,.mailbox.dark .sig span,.mailbox.dark .sig td{color:#E4E8EE!important}
+  .mailbox.dark .sig td[style*="letter-spacing"]{color:#53C2EC!important}
   .mailbox.dark .sig a{color:#8FD6F2!important}
 
   .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
@@ -118,6 +119,9 @@
         <label for="tel">Téléphone</label>
         <input id="tel" type="tel" autocomplete="tel">
         <p class="help">Rempli automatiquement selon l'implantation. Écrivez-le comme il doit s'afficher : un numéro qui commence par 0 devient +32 pour le lien d'appel.</p>
+
+        <label for="gsm">GSM ou autre numéro <small>(facultatif)</small></label>
+        <input id="gsm" type="tel" placeholder="0470 12 34 56" autocomplete="tel-national">
 
         <label for="mail">Adresse mail <small>(facultatif)</small></label>
         <input id="mail" type="email" placeholder="p.nom@saintebegge.be" autocomplete="email">
@@ -243,6 +247,9 @@
     // Sinon, indiquer une adresse absolue, ex. "https://esciences.github.io/signature-isba/logo_ISBA_signature.png"
     logoUrl: "",
     logoFichier: "logo_ISBA_signature.png",
+    separateurFichier: "separateur.png",
+    // Étiquette du second numéro dans la signature
+    labelGsm: "GSM",
     implantations: [
       { id: "chapitre", nom: "Site du Chapitre", adresse: "Place du Chapitre 12", cp: "5300 Andenne", tel: "085 84 14 70" },
       { id: "pro",      nom: "Sainte-Begge Pro", adresse: "Avenue Roi Albert 137-139", cp: "5300 Andenne", tel: "085 84 21 44" },
@@ -257,15 +264,18 @@
   /* Couleurs de la charte (extraites du logo) */
   const C = { navy: "#2B4C77", sky: "#53C2EC", link: "#1F7FAE", grey: "#4A5568" };
 
-  /* Logo de secours (aperçu uniquement, si l'image en ligne n'est pas joignable) */
+  /* Images de secours (aperçu uniquement, si les images en ligne ne sont pas joignables) */
+  const SEP_PREVIEW = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAB4CAYAAADR5IP5AAABEUlEQVR4Xu1WOw7CMAx10qiQFsSCxKVYuQJSdzgF7EhsXIFTcBEmEAMqFFUlRg6daI1IVSFU6inxs/PiTz5ivN0Hethb3rN0CgDgKX+dHOOZ0qPBQnWDyJxPhgAV9iPteSgmuzg2aRICAhIAAoT09UWZ9BbQjBQWAADSSWtTFEFAqbRAQdiUKMBnGV5FIQeAYT1sqYtL8RzG3YMhB478TRy/SP6/af9O5K7tU2u3u5JjnR7Op9b9nPMezYicv2T4QjUl7Vwc7rco+0y4tw9Hzt8l7DPhXMEK5BW2W1/aKxSKPbXlQPvx+vzj9TZXZelFKaS65gRkYI1IR0ttPF/T3AL5eCM75jA3Wbqyn20EpDHpHpvBC2JdCHKfAAAAAElFTkSuQmCC";
   const LOGO_PREVIEW = "data:image/png;base64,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";
 
   /* ===================================================================== */
   const $ = id => document.getElementById(id);
-  const F = ["nom", "fonction", "impl", "tel", "mail"];
+  const F = ["nom", "fonction", "impl", "tel", "gsm", "mail"];
   const STORE = "sigISBA";
   const IMPL = CONFIG.implantations;
   const LOGO_URL = CONFIG.logoUrl || new URL(CONFIG.logoFichier, location.href).href;
+  const ASSETS = { logo: LOGO_URL, sep: new URL(CONFIG.separateurFichier, LOGO_URL).href };
+  const FALLBACK = { [ASSETS.logo]: LOGO_PREVIEW, [ASSETS.sep]: SEP_PREVIEW };
   const logoIsPublic = /^https?:\/\//.test(LOGO_URL) && !/^https?:\/\/(localhost|127\.|\[::1\])/.test(LOGO_URL);
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -276,20 +286,28 @@
   /* Remplit la liste des implantations */
   $("impl").innerHTML = IMPL.map(i => `<option value="${i.id}">${esc(i.nom)}</option>`).join("");
 
-  /* ---------- Signature HTML (tableaux + styles en ligne = compatible Outlook) ---------- */
-  function sig(v, img) {
+  /* ---------- Signature HTML (tableaux + styles en ligne = compatible Outlook) ----------
+     Mise en page : [logo centré] [barre arrondie en dégradé] [identité + coordonnées étiquetées]
+     La barre est une image : c'est la seule façon d'avoir des bouts arrondis dans Outlook classique. */
+  function sig(v, img = ASSETS) {
     const i = implById(v.impl);
     const nom = esc(v.nom.trim() || "Prénom Nom");
-    const fn = v.fonction.trim(), mail = v.mail.trim(), tel = v.tel.trim();
+    const fn = v.fonction.trim(), mail = v.mail.trim(), tel = v.tel.trim(), gsm = v.gsm.trim();
     const P = (style, html) => `<p style="margin:0; ${style}">${html}</p>`;
     const dot = `&nbsp;&middot;&nbsp;`;
+    const A = (href, txt, extra = "") => `<a href="${esc(href)}" style="color:${C.grey}; text-decoration:none;${extra}">${txt}</a>`;
 
-    const sub = [];
-    if (fn) sub.push(esc(fn));
-    if (mail) sub.push(`<a href="mailto:${esc(mail)}" style="color:${C.link}; text-decoration:none;">${esc(mail)}</a>`);
-    const subLine = sub.length ? P(`margin-top:2px; font-size:13px; line-height:18px; color:${C.link};`, sub.join(dot)) : "";
-
-    const telPart = tel ? `<a href="tel:${esc(telHref(tel))}" style="color:${C.grey}; text-decoration:none;">${esc(tel)}</a>${dot}` : "";
+    /* Coordonnées : une ligne par moyen de contact, étiquette en petites capitales bleu ciel */
+    const rows = [];
+    if (tel)  rows.push(["TÉL", A("tel:" + telHref(tel), esc(tel))]);
+    if (gsm)  rows.push([esc(CONFIG.labelGsm.toUpperCase()), A("tel:" + telHref(gsm), esc(gsm))]);
+    if (mail) rows.push(["MAIL", A("mailto:" + mail, esc(mail))]);
+    rows.push(["WEB", A(CONFIG.site, esc(CONFIG.siteLabel), ` color:${C.navy}; font-weight:bold;`)]);
+    const contacts = `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse; margin-top:8px;">`
+      + rows.map(([lab, val]) =>
+          `<tr><td style="padding:1px 10px 1px 0; font-size:10px; line-height:17px; font-weight:bold; letter-spacing:1px; color:${C.sky}; white-space:nowrap;">${lab}</td>`
+        + `<td style="padding:1px 0; font-size:12px; line-height:17px; color:${C.grey};">${val}</td></tr>`).join("")
+      + `</table>`;
 
     const res = CONFIG.reseaux.filter(r => r.nom && r.url);
     const resLine = res.length
@@ -298,17 +316,21 @@
              .join(`<span style="color:${C.sky};">${dot}</span>`))
       : "";
 
-    return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse; font-family:'Segoe UI', Arial, Helvetica, sans-serif; max-width:480px;"><tr>`
-      + `<td width="80" valign="top" style="width:80px; padding:2px 16px 0 0; vertical-align:top;">`
-      + `<a href="${CONFIG.site}" style="text-decoration:none;"><img src="${img}" width="64" height="64" alt="Logo de l'${esc(CONFIG.ecole)}" style="display:block; width:64px; height:64px; border:0; outline:none;"></a></td>`
-      + `<td valign="top" style="vertical-align:top; padding:0 0 0 16px; border-left:3px solid ${C.sky};">`
-      + P(`font-size:16px; line-height:20px; font-weight:bold; color:${C.navy};`, nom)
-      + subLine
-      + P(`margin-top:10px; font-size:13px; line-height:18px; font-weight:bold; color:${C.navy};`, esc(CONFIG.ecole))
-      + P(`margin-top:2px; font-size:12px; line-height:17px; color:${C.grey};`,
-          `<a href="${esc(mapsUrl(i))}" style="color:${C.grey}; text-decoration:none;">${esc(i.nom)}${dot}${esc(i.adresse)}${dot}${esc(i.cp)}</a>`)
-      + P(`margin-top:2px; font-size:12px; line-height:17px; color:${C.grey};`,
-          `${telPart}<a href="${CONFIG.site}" style="color:${C.navy}; text-decoration:none; font-weight:bold;">${esc(CONFIG.siteLabel)}</a>`)
+    return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse; font-family:'Segoe UI', Arial, Helvetica, sans-serif;"><tr>`
+      /* Logo */
+      + `<td width="88" valign="middle" style="width:88px; padding:0 18px 0 0; vertical-align:middle;">`
+      + `<a href="${CONFIG.site}" style="text-decoration:none;"><img src="${img.logo}" width="88" height="88" alt="Logo de l'${esc(CONFIG.ecole)}" style="display:block; width:88px; height:88px; border:0; outline:none;"></a></td>`
+      /* Barre arrondie */
+      + `<td width="6" valign="middle" style="width:6px; padding:0; vertical-align:middle;">`
+      + `<img src="${img.sep}" width="6" height="120" alt="" style="display:block; width:6px; height:120px; border:0; outline:none;"></td>`
+      /* Texte */
+      + `<td valign="middle" style="padding:0 0 0 18px; vertical-align:middle;">`
+      + P(`font-size:18px; line-height:22px; font-weight:bold; color:${C.navy};`, nom)
+      + (fn ? P(`margin-top:1px; font-size:13px; line-height:18px; font-weight:bold; color:${C.link};`, esc(fn)) : "")
+      + P(`margin-top:9px; font-size:11px; line-height:15px; font-weight:bold; letter-spacing:1px; text-transform:uppercase; color:${C.navy};`, esc(CONFIG.ecole))
+      + P(`margin-top:1px; font-size:12px; line-height:17px; color:${C.grey};`,
+          A(mapsUrl(i), `${esc(i.nom)}${dot}${esc(i.adresse)}${dot}${esc(i.cp)}`))
+      + contacts
       + resLine
       + `</td></tr></table>`;
   }
@@ -317,26 +339,28 @@
   function sigText(v) {
     const i = implById(v.impl);
     const lines = [v.nom.trim() || "Prénom Nom"];
-    const sub = [v.fonction.trim(), v.mail.trim()].filter(Boolean).join(" · ");
-    if (sub) lines.push(sub);
-    lines.push(CONFIG.ecole, `${i.nom} · ${i.adresse} · ${i.cp}`);
-    lines.push([v.tel.trim(), CONFIG.siteLabel].filter(Boolean).join(" · "));
+    if (v.fonction.trim()) lines.push(v.fonction.trim());
+    lines.push("", CONFIG.ecole, `${i.nom} · ${i.adresse} · ${i.cp}`);
+    if (v.tel.trim()) lines.push(`Tél. ${v.tel.trim()}`);
+    if (v.gsm.trim()) lines.push(`${CONFIG.labelGsm} ${v.gsm.trim()}`);
+    if (v.mail.trim()) lines.push(v.mail.trim());
+    lines.push(CONFIG.siteLabel);
     return lines.join("\n");
   }
 
   /* ---------- État du formulaire ---------- */
   let telTouched = false;
   const vals = () => Object.fromEntries(F.map(k => [k, $(k).value]));
-  const blank = () => ({ nom: "", fonction: "", impl: IMPL[0].id, tel: IMPL[0].tel, mail: "", telTouched: false });
+  const blank = () => ({ nom: "", fonction: "", impl: IMPL[0].id, tel: IMPL[0].tel, gsm: "", mail: "", telTouched: false });
 
   function render() {
-    $("preview").innerHTML = sig(vals(), LOGO_URL);
-    fallback($("preview").querySelector("img"));
+    $("preview").innerHTML = sig(vals());
+    $("preview").querySelectorAll("img").forEach(fallback);
     try { localStorage.setItem(STORE, JSON.stringify({ ...vals(), telTouched })); } catch (e) {}
   }
   function fallback(img) {
     if (!img) return;
-    const f = () => { img.onerror = null; img.src = LOGO_PREVIEW; };
+    const f = () => { img.onerror = null; img.src = FALLBACK[img.src] || LOGO_PREVIEW; };
     img.onerror = f;
     if (img.complete && img.naturalWidth === 0) f();
   }
@@ -399,7 +423,7 @@
   $("copySig").addEventListener("click", async () => {
     const v = vals();
     if (!v.nom.trim()) { say("Indiquez d'abord votre prénom et votre nom."); $("nom").focus(); return; }
-    const ok = await copyRich(sig(v, LOGO_URL), sigText(v));
+    const ok = await copyRich(sig(v), sigText(v));
     say(ok ? "Signature copiée ! Collez-la dans votre messagerie avec Ctrl + V."
            : "Le navigateur a bloqué la copie : sélectionnez l'aperçu à la souris puis Ctrl + C.");
   });
@@ -411,7 +435,7 @@
   $("dlHtm").addEventListener("click", () => {
     const v = vals();
     if (!v.nom.trim()) { say("Indiquez d'abord votre prénom et votre nom."); $("nom").focus(); return; }
-    const doc = `<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta http-equiv="Content-Type" content="text/html; charset=utf-8">\n<title>Signature - ${esc(v.nom.trim())}</title>\n</head>\n<body>\n${sig(v, LOGO_URL)}\n</body>\n</html>\n`;
+    const doc = `<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta http-equiv="Content-Type" content="text/html; charset=utf-8">\n<title>Signature - ${esc(v.nom.trim())}</title>\n</head>\n<body>\n${sig(v)}\n</body>\n</html>\n`;
     const blob = new Blob(["﻿" + doc], { type: "text/html;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
