@@ -71,16 +71,30 @@
 
   /* Installation */
   .install{margin-top:24px}
-  .alert{background:#EAF7FD;border-left:4px solid var(--sky);padding:12px 14px;border-radius:8px;margin-bottom:18px}
-  [role=tablist]{display:flex;flex-wrap:wrap;gap:4px;border-bottom:2px solid var(--line);margin-bottom:18px}
-  [role=tab]{font:inherit;font-weight:600;background:none;border:0;padding:10px 14px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
-  [role=tab][aria-selected="true"]{color:var(--navy);border-bottom-color:var(--sky)}
+  .big3{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media (max-width:760px){.big3{grid-template-columns:1fr}}
+  .big3 li{display:flex;gap:12px;align-items:flex-start;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .big3 span{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 1.05rem Lexend,sans-serif}
+  .q{font:600 1.05rem Lexend,sans-serif;color:var(--navy);margin:0 0 10px}
+  .choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-bottom:20px}
+  .choices [role=tab]{font:inherit;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;color:var(--ink)}
+  .choices [role=tab] b{display:block;color:var(--navy)}
+  .choices [role=tab] small{display:block;color:var(--muted);font-size:.8rem;line-height:1.3;margin-top:2px}
+  .choices [role=tab]:hover{border-color:var(--sky)}
+  .choices [role=tab][aria-selected="true"]{border-color:var(--navy);background:#EAF3FA;box-shadow:inset 0 0 0 1px var(--navy)}
+  .lead{margin:0 0 14px}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0}
+  .steps li{counter-increment:s;position:relative;padding:10px 0 10px 46px;border-bottom:1px dashed var(--line)}
+  .steps li:last-child{border-bottom:0}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;background:#EAF7FD;color:var(--navy);border:2px solid var(--sky);display:grid;place-items:center;font:700 .9rem Lexend,sans-serif}
+  .see{display:block;color:var(--muted);font-size:.9rem;margin-top:2px}
+  .tip{background:#EAF7FD;border-radius:10px;padding:12px 14px;margin:16px 0 0}
+  details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0 0;background:#fff}
+  details summary{cursor:pointer;font-weight:700;color:var(--navy)}
+  details p{margin:10px 0 0}
+  a.btn{display:inline-block;text-decoration:none}
   [role=tabpanel]{display:none}
   [role=tabpanel].on{display:block}
-  [role=tabpanel] h3{font-size:1.05rem;color:var(--navy);margin:18px 0 8px}
-  [role=tabpanel] h3:first-child{margin-top:0}
-  ol{padding-left:1.3em;margin:0}
-  ol li{margin:4px 0}
   kbd{font:600 .82rem/1 "Source Sans 3",sans-serif;background:var(--cream);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 6px}
   code{background:#F0F3F7;border-radius:5px;padding:1px 5px;font-size:.88rem;word-break:break-all}
 
@@ -158,76 +172,131 @@
   <!-- Installation -->
   <section class="card install" aria-labelledby="hInst">
     <h2 id="hInst">Installer la signature</h2>
-    <p class="alert"><strong>Avant tout :</strong> copiez la signature avec le bouton bleu foncé ci-dessus. Ne collez jamais du code HTML dans l'éditeur de signature : il s'afficherait tel quel.</p>
 
-    <div role="tablist" aria-label="Logiciels de messagerie">
-      <button role="tab" id="t1" aria-controls="p1">Outlook classique (Windows)</button>
-      <button role="tab" id="t2" aria-controls="p2">Nouvel Outlook / Outlook Web</button>
-      <button role="tab" id="t3" aria-controls="p3">Gmail</button>
-      <button role="tab" id="t4" aria-controls="p4">Smartphone</button>
-      <button role="tab" id="t5" aria-controls="p5">Logo et mode sombre</button>
+    <ol class="big3">
+      <li><span>1</span><div><strong>Remplissez</strong> vos informations en haut de la page.</div></li>
+      <li><span>2</span><div><strong>Cliquez</strong> sur le bouton bleu foncé <em>Copier la signature</em>.</div></li>
+      <li><span>3</span><div><strong>Collez-la</strong> dans votre messagerie : choisissez-la ci-dessous et suivez le guide.</div></li>
+    </ol>
+
+    <p class="q">Où lisez-vous vos mails ?</p>
+    <div role="tablist" aria-label="Choisissez votre messagerie" class="choices">
+      <button role="tab" id="t1" aria-controls="p1"><b>Outlook Web</b><small>dans le navigateur (Chrome, Edge…)</small></button>
+      <button role="tab" id="t2" aria-controls="p2"><b>Nouvel Outlook</b><small>application Windows récente</small></button>
+      <button role="tab" id="t3" aria-controls="p3"><b>Outlook classique</b><small>application Windows avec un menu « Fichier »</small></button>
+      <button role="tab" id="t4" aria-controls="p4"><b>Gmail</b><small>dans le navigateur</small></button>
+      <button role="tab" id="t5" aria-controls="p5"><b>Smartphone</b><small>application Outlook ou Gmail</small></button>
+      <button role="tab" id="t6" aria-controls="p6"><b>Un souci ?</b><small>questions fréquentes</small></button>
     </div>
 
+    <!-- Outlook Web -->
     <div role="tabpanel" id="p1" aria-labelledby="t1">
-      <h3>Méthode 1 — copier-coller (recommandée)</h3>
-      <ol>
-        <li>Cliquez sur <strong>Copier la signature</strong>.</li>
-        <li>Dans Outlook : <strong>Fichier › Options › Courrier › Signatures…</strong></li>
-        <li>Cliquez sur <strong>Nouveau</strong> et donnez un nom (ex. « Sainte-Begge »).</li>
-        <li>Cliquez dans la zone de modification puis <kbd>Ctrl</kbd> + <kbd>V</kbd>.</li>
-        <li>À droite, choisissez cette signature pour les <strong>nouveaux messages</strong> et pour les <strong>réponses/transferts</strong>.</li>
-        <li>Cliquez sur <strong>OK</strong> et envoyez-vous un mail de test.</li>
-      </ol>
-      <h3>Méthode 2 — dépôt du fichier (si le collage abîme la mise en page)</h3>
-      <ol>
-        <li>Dans Outlook, créez une signature vide nommée <strong>Sainte-Begge</strong>, puis fermez Outlook.</li>
-        <li>Cliquez sur <strong>Télécharger le fichier .htm</strong> : vous obtenez <code>Sainte-Begge.htm</code>.</li>
-        <li><kbd>Windows</kbd> + <kbd>R</kbd>, tapez <code>%APPDATA%\Microsoft\Signatures</code> puis <kbd>Entrée</kbd>.</li>
-        <li>Remplacez le fichier <code>Sainte-Begge.htm</code> existant par celui que vous venez de télécharger.</li>
-        <li>Rouvrez Outlook : la signature est en place.</li>
-      </ol>
-    </div>
-
-    <div role="tabpanel" id="p2" aria-labelledby="t2">
-      <h3>Nouvel Outlook (Windows) et Outlook Web (navigateur)</h3>
-      <ol>
-        <li>Cliquez sur <strong>Copier la signature</strong>.</li>
-        <li>Ouvrez <strong>Paramètres</strong> (roue dentée en haut à droite) <strong>› Comptes › Signatures</strong>.</li>
-        <li>Cliquez sur <strong>+ Nouvelle signature</strong> et donnez-lui un nom.</li>
-        <li>Cliquez dans la zone de texte puis <kbd>Ctrl</kbd> + <kbd>V</kbd> (<kbd>⌘</kbd> + <kbd>V</kbd> sur Mac).</li>
+      <p class="lead">Vous ouvrez vos mails sur un site Internet, à l'adresse <code>outlook.office.com</code>.</p>
+      <a class="btn" href="https://outlook.office.com/mail/" target="_blank" rel="noopener">Ouvrir Outlook Web dans un nouvel onglet ↗</a>
+      <ol class="steps">
+        <li><strong>Copiez votre signature</strong> avec le bouton <em>Copier la signature</em> de cette page.</li>
+        <li>Dans Outlook, cliquez sur la <strong>roue dentée ⚙</strong> tout en haut à droite.<span class="see">Une fenêtre « Paramètres » s'ouvre.</span></li>
+        <li>Dans la colonne de gauche, cliquez sur <strong>Comptes</strong>, puis sur <strong>Signatures</strong>.<span class="see">Introuvable ? Tapez « signature » dans la case de recherche en haut de la fenêtre.</span></li>
+        <li>Cliquez sur <strong>+ Nouvelle signature</strong> et tapez un nom, par exemple <em>Sainte-Begge</em>.</li>
+        <li>Cliquez dans la grande zone blanche en dessous, puis <strong>collez</strong> : <kbd>Ctrl</kbd> + <kbd>V</kbd>.<span class="see">Ou clic droit › Coller. Votre signature apparaît avec le logo.</span></li>
         <li>Cliquez sur <strong>Enregistrer</strong>.</li>
-        <li>Sous <strong>Sélectionner les signatures par défaut</strong>, choisissez-la pour les nouveaux messages et les réponses, puis <strong>Enregistrer</strong>.</li>
+        <li>Un peu plus bas, dans <strong>Sélectionner les signatures par défaut</strong>, choisissez <em>Sainte-Begge</em> dans les deux listes (nouveaux messages et réponses), puis <strong>Enregistrer</strong> à nouveau.</li>
+        <li>Fermez la fenêtre et cliquez sur <strong>Nouveau courrier</strong> : la signature doit être là. 🎉</li>
       </ol>
-      <p class="note">Le nouvel Outlook et Outlook Web partagent les mêmes signatures : une seule installation suffit. Ces versions n'acceptent pas la méthode par fichier.</p>
+      <p class="tip"><strong>Bon à savoir :</strong> Outlook Web et le nouvel Outlook partagent les mêmes signatures. Si vous installez la signature ici, elle sera aussi dans le nouvel Outlook.</p>
     </div>
 
+    <!-- Nouvel Outlook -->
+    <div role="tabpanel" id="p2" aria-labelledby="t2">
+      <p class="lead">C'est une application sur votre ordinateur. En haut à droite, un interrupteur <em>Nouvel Outlook</em> est activé. Elle fonctionne exactement comme Outlook Web.</p>
+      <ol class="steps">
+        <li><strong>Copiez votre signature</strong> avec le bouton <em>Copier la signature</em> de cette page.</li>
+        <li>Dans Outlook, cliquez sur la <strong>roue dentée ⚙</strong> en haut à droite.</li>
+        <li>Cliquez sur <strong>Comptes</strong>, puis sur <strong>Signatures</strong>.</li>
+        <li>Cliquez sur <strong>+ Nouvelle signature</strong> et tapez un nom, par exemple <em>Sainte-Begge</em>.</li>
+        <li>Cliquez dans la grande zone blanche, puis <kbd>Ctrl</kbd> + <kbd>V</kbd> pour coller.</li>
+        <li>Cliquez sur <strong>Enregistrer</strong>.</li>
+        <li>Dans <strong>Sélectionner les signatures par défaut</strong>, choisissez <em>Sainte-Begge</em> pour les nouveaux messages et les réponses, puis <strong>Enregistrer</strong>.</li>
+      </ol>
+      <p class="tip"><strong>Déjà installée dans Outlook Web ?</strong> Alors elle est déjà là : rien à refaire.</p>
+    </div>
+
+    <!-- Outlook classique -->
     <div role="tabpanel" id="p3" aria-labelledby="t3">
-      <h3>Gmail (ordinateur)</h3>
-      <ol>
-        <li>Cliquez sur <strong>Copier la signature</strong>.</li>
-        <li>Dans Gmail : roue dentée <strong>› Voir tous les paramètres</strong>, onglet <strong>Général</strong>.</li>
-        <li>Descendez jusqu'à <strong>Signature</strong> et cliquez sur <strong>+ Créer</strong>. Donnez un nom.</li>
-        <li>Cliquez dans la zone de texte puis <kbd>Ctrl</kbd> + <kbd>V</kbd> (<kbd>⌘</kbd> + <kbd>V</kbd> sur Mac).</li>
-        <li>Sous <strong>Signature par défaut</strong>, choisissez-la pour les nouveaux messages et les réponses.</li>
-        <li>Tout en bas de la page : <strong>Enregistrer les modifications</strong>.</li>
+      <p class="lead">L'ancienne application Windows : on la reconnaît au menu <strong>Fichier</strong> tout en haut à gauche.</p>
+      <ol class="steps">
+        <li><strong>Copiez votre signature</strong> avec le bouton <em>Copier la signature</em> de cette page.</li>
+        <li>Dans Outlook, cliquez sur <strong>Fichier</strong> (en haut à gauche), puis sur <strong>Options</strong> (tout en bas).</li>
+        <li>Dans la fenêtre qui s'ouvre, cliquez sur <strong>Courrier</strong> à gauche, puis sur le bouton <strong>Signatures…</strong></li>
+        <li>Cliquez sur <strong>Nouveau</strong>, tapez <em>Sainte-Begge</em> et validez avec <strong>OK</strong>.</li>
+        <li>Cliquez dans la grande zone du bas, puis <kbd>Ctrl</kbd> + <kbd>V</kbd> pour coller.</li>
+        <li>En haut à droite, choisissez <em>Sainte-Begge</em> dans <strong>Nouveaux messages</strong> et dans <strong>Réponses/transferts</strong>.</li>
+        <li>Cliquez sur <strong>OK</strong>, puis encore <strong>OK</strong>. Envoyez-vous un mail pour vérifier.</li>
       </ol>
+      <details>
+        <summary>La mise en page est abîmée après le collage ? Méthode de secours</summary>
+        <ol class="steps">
+          <li>Dans Outlook, créez une signature vide nommée exactement <strong>Sainte-Begge</strong> (étapes 2 à 4 ci-dessus), puis <strong>fermez Outlook</strong>.</li>
+          <li>Sur cette page, cliquez sur <strong>Télécharger le fichier .htm</strong>.</li>
+          <li>Appuyez en même temps sur <kbd>Windows</kbd> + <kbd>R</kbd>, tapez <code>%APPDATA%\Microsoft\Signatures</code> puis <kbd>Entrée</kbd>.<span class="see">Un dossier s'ouvre : il contient un fichier « Sainte-Begge.htm ».</span></li>
+          <li>Glissez-y le fichier téléchargé (dans votre dossier <em>Téléchargements</em>) et choisissez <strong>Remplacer</strong>.</li>
+          <li>Rouvrez Outlook : la signature est en place.</li>
+        </ol>
+      </details>
     </div>
 
+    <!-- Gmail -->
     <div role="tabpanel" id="p4" aria-labelledby="t4">
-      <h3>Applications Outlook et Gmail sur smartphone</h3>
-      <p>Les applications mobiles n'acceptent qu'une signature en texte simple. Deux options :</p>
-      <ol>
-        <li>Cliquez sur <strong>Copier la version texte</strong>, envoyez-la-vous et collez-la dans <strong>Paramètres › Signature</strong> de l'application ;</li>
-        <li>ou laissez la signature mobile vide pour éviter une double signature.</li>
+      <a class="btn" href="https://mail.google.com/mail/u/0/#settings/general" target="_blank" rel="noopener">Ouvrir les paramètres de Gmail ↗</a>
+      <ol class="steps">
+        <li><strong>Copiez votre signature</strong> avec le bouton <em>Copier la signature</em> de cette page.</li>
+        <li>Dans Gmail, cliquez sur la <strong>roue dentée ⚙</strong> en haut à droite, puis sur <strong>Voir tous les paramètres</strong>.<span class="see">Ou utilisez le bouton ci-dessus, qui y mène directement.</span></li>
+        <li>Restez dans l'onglet <strong>Général</strong> et descendez jusqu'à la rubrique <strong>Signature</strong>.</li>
+        <li>Cliquez sur <strong>+ Créer</strong>, tapez <em>Sainte-Begge</em> et validez.</li>
+        <li>Cliquez dans la zone de texte à droite, puis <kbd>Ctrl</kbd> + <kbd>V</kbd> pour coller.</li>
+        <li>Juste en dessous, choisissez <em>Sainte-Begge</em> pour les nouveaux e-mails et pour les réponses.</li>
+        <li>Descendez <strong>tout en bas de la page</strong> et cliquez sur <strong>Enregistrer les modifications</strong>.<span class="see">C'est l'étape qu'on oublie le plus souvent !</span></li>
       </ol>
     </div>
 
+    <!-- Smartphone -->
     <div role="tabpanel" id="p5" aria-labelledby="t5">
-      <h3>« Le logo ne s'affiche pas chez mon correspondant »</h3>
-      <p>Le logo est chargé depuis Internet. Certains logiciels le masquent tant que le destinataire n'a pas autorisé les images. Dans Outlook classique, vous pouvez demander à Outlook d'intégrer l'image dans chaque mail : vérifiez que la valeur suivante du registre est absente ou vaut 1, puis recollez la signature.</p>
-      <p><code>HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Common\MailSettings</code><br><code>Send Pictures With Document = 1</code></p>
-      <h3>Mode sombre</h3>
-      <p>En mode sombre, Outlook et Gmail éclaircissent eux-mêmes le bleu marine et le gris. Le logo garde son anneau clair et reste lisible sur les deux fonds. Le bouton « Mode sombre » de l'aperçu vous en donne une idée.</p>
+      <p class="lead">Les applications pour téléphone n'acceptent qu'une signature en texte simple, sans logo.</p>
+      <ol class="steps">
+        <li>Sur cette page, cliquez sur <strong>Copier la version texte</strong>.</li>
+        <li>Collez ce texte dans un mail que vous vous envoyez, puis ouvrez ce mail sur votre téléphone et copiez le texte.</li>
+        <li>Dans l'application : <strong>Paramètres › Signature</strong>, puis collez.</li>
+      </ol>
+      <p class="tip"><strong>Autre option :</strong> laissez la signature du téléphone vide. Vous éviterez d'avoir deux signatures l'une sous l'autre.</p>
+    </div>
+
+    <!-- FAQ -->
+    <div role="tabpanel" id="p6" aria-labelledby="t6">
+      <details open>
+        <summary>Le bouton « Copier » ne fait rien</summary>
+        <p>Votre navigateur a peut-être bloqué la copie. Sélectionnez la signature dans l'aperçu avec la souris (du logo jusqu'à la dernière ligne), puis <kbd>Ctrl</kbd> + <kbd>C</kbd>.</p>
+      </details>
+      <details>
+        <summary>J'ai collé et je vois du code bizarre (&lt;table…)</summary>
+        <p>Vous avez collé du code au lieu de la signature. Effacez tout, revenez ici et utilisez bien le bouton <strong>Copier la signature</strong>.</p>
+      </details>
+      <details>
+        <summary>Mon correspondant ne voit pas le logo</summary>
+        <p>Certains logiciels masquent les images tant que le destinataire ne les a pas autorisées. C'est normal : le texte reste lisible. Chez vous, le logo apparaît bien dans les mails envoyés.</p>
+      </details>
+      <details>
+        <summary>J'ai deux signatures l'une sous l'autre</summary>
+        <p>Une ancienne signature est encore active, souvent celle du téléphone. Videz-la ou désactivez-la dans ses paramètres.</p>
+      </details>
+      <details>
+        <summary>Et en mode sombre ?</summary>
+        <p>Outlook et Gmail éclaircissent eux-mêmes les couleurs. Le logo reste lisible sur les deux fonds. Le bouton « Mode sombre » de l'aperçu vous en donne une idée.</p>
+      </details>
+      <details>
+        <summary>Pour l'informaticien : intégrer les images dans Outlook classique</summary>
+        <p>Pour qu'Outlook classique intègre le logo dans chaque mail au lieu de le charger depuis Internet, vérifiez que cette valeur du registre est absente ou vaut 1, puis recollez la signature :</p>
+        <p><code>HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Common\MailSettings</code><br><code>Send Pictures With Document = 1</code></p>
+      </details>
     </div>
   </section>
 </main>
@@ -247,13 +316,16 @@
     // Sinon, indiquer une adresse absolue, ex. "https://esciences.github.io/signature-isba/logo_ISBA_signature.png"
     logoUrl: "",
     logoFichier: "logo_ISBA_signature.png",
+    // Barre entre le logo et le texte. Pour changer de modèle, remplacez separateur.png
+    // par un des fichiers du dossier separateurs/ (unie, duo, points) en gardant le nom separateur.png :
+    // les signatures déjà installées se mettent alors à jour toutes seules.
     separateurFichier: "separateur.png",
     // Étiquette du second numéro dans la signature
     labelGsm: "GSM",
     implantations: [
       { id: "chapitre", nom: "Site du Chapitre", adresse: "Place du Chapitre 12", cp: "5300 Andenne", tel: "085 84 14 70" },
       { id: "pro",      nom: "Sainte-Begge Pro", adresse: "Avenue Roi Albert 137-139", cp: "5300 Andenne", tel: "085 84 21 44" },
-      { id: "cefa",     nom: "CEFA",             adresse: "Avenue Roi Albert 136", cp: "5300 Andenne", tel: "085 27 42 10" }
+      { id: "cefa",     nom: "CEFA",             adresse: "Avenue Roi Albert 137-139", cp: "5300 Andenne", tel: "085 27 42 10" }
     ],
     // Réseaux sociaux : laisser la liste vide pour masquer la ligne.
     // Exemple : { nom: "Facebook", url: "https://www.facebook.com/..." }
@@ -265,7 +337,7 @@
   const C = { navy: "#2B4C77", sky: "#53C2EC", link: "#1F7FAE", grey: "#4A5568" };
 
   /* Images de secours (aperçu uniquement, si les images en ligne ne sont pas joignables) */
-  const SEP_PREVIEW = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAB4CAYAAADR5IP5AAABEUlEQVR4Xu1WOw7CMAx10qiQFsSCxKVYuQJSdzgF7EhsXIFTcBEmEAMqFFUlRg6daI1IVSFU6inxs/PiTz5ivN0Hethb3rN0CgDgKX+dHOOZ0qPBQnWDyJxPhgAV9iPteSgmuzg2aRICAhIAAoT09UWZ9BbQjBQWAADSSWtTFEFAqbRAQdiUKMBnGV5FIQeAYT1sqYtL8RzG3YMhB478TRy/SP6/af9O5K7tU2u3u5JjnR7Op9b9nPMezYicv2T4QjUl7Vwc7rco+0y4tw9Hzt8l7DPhXMEK5BW2W1/aKxSKPbXlQPvx+vzj9TZXZelFKaS65gRkYI1IR0ttPF/T3AL5eCM75jA3Wbqyn20EpDHpHpvBC2JdCHKfAAAAAElFTkSuQmCC";
+  const SEP_PREVIEW = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAB4CAYAAADR5IP5AAABZ0lEQVR4Xu1WsU7DQAy1nWtC00YMtD/BygfwA6zZkLpVdAU6VgyMIFYktopO/Qk2xK9U6lKlaUibnJHdtCDIgsSE7klPsp6dy93JTh6enPXDnDr3XJZ9AAD0vKfAzq9NTt07Mo1BaTMrCTL+IC+6TADQK9eZFguruGfYFqGoVUIhmjwhld+BkqiFS/yAuxJ3JXu4ZnDN4JrBjcFfjQHXrMQE5K0AmOUvXpFFI0J8NkEbET0QSqxay19dJjmnwHwuSxab90kUZCMxAuoAjk9v2sLKHIjGGMdTb7eBbbwt3kFdRs0Ofw1mVO7BjPH0y8sl1oKqKn6ZtYX6ADNi/MpNgOTWloUekDwzAYhGBil9aETRxXqxULfkH0ZXmyRtYfyWLG2ehYC4vWVmpKC5Mnadh4D0eThEEM25pf/wba+fKPIPZKKkCVgJDKIRIIz9wyMAQhZqjDA22WwxbHZKZGa150WaPGbz5fADEbmV7KKW5cgAAAAASUVORK5CYII=";
   const LOGO_PREVIEW = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAkFBMVEVbjLAgTm5MrdfS2eA5dZ8UOWpWYJ0oSXWHmrI9g61ddpZY0fsWOmobPWxUVlkENXwAAP8cQG8eQW/l6+UXVpt2jqShodCfr8OZzMyqqqoqS3YAAAD8/PxKZ4wdQG5VyPIzWIIaPWwwUXs0aJNyiaWTpLmqt8jU2uFYc5Xk6OwAf39JptDCy9a7xtM/P38WO2pbaXV7AAAAMHRSTlP/IP/+/1oKWf////+S1QUJAYjZBA4LBf8FBv4A/f/9///+/v///v7+//4C//3+BLKq4PYzAAAIMUlEQVR4XrVaabOquhINuEXUPZ75dRJMQkBR0f//7151BsYEPffWXV92lVtZ9NzpDqGPcL4l5iu/kmTtkCS/zEfJ7fzo15Qsf+Pz9kkpzZL16/0bKMENhIJv99d1klHqvrCARYIzPiJZ30GcSN0eG+bQHNuanATc1yhctijGAsH5TOmP9R1Oeds9eoimzU9wX2fUfDOGKAH+KHkFXh3tQ1fXuiJ6t9vtNKnq68p+eqw4vCZLFDGCjNLkDvpqH14RDlDIwkEWAJxUluSq4Z5Q/EEQYYLEPJ6Yl281B3ziFIUErlsjBjEU1tmmCBL8oD+/QOPjVzmHwMM9CuBGjqOGr4z+eJLgTOnmjaNyjhrk/NXHkPZNrvxtQ/GnjyXI6PcvqPDt9dLL9yhAoxQVfH0PWGKmohvN3rj9gdfNy3aMF4eBpswL8beM3h5JcKObQhuRe+W87A8hpAMppFGpLjYzhokEH3Rj3iYfKTq9KBHA2Bi5kXpDP8YyjAnw+TVjzWlsW3JQj2wNIE8NY/WMYUTwQTfqythKFOMHvhzKxwSqECvGrmqipSHBjW7UirF29rDyGQJEO2cYENzoBq4o5QxPSWBQM3aFkQw9QUY3+AaB50OaPmGDjgHt0GemjuBMM1mF9ANQHshjE3i0jFVF1sd0R5B8f9OMrQJPUn8hAACsGNNv37vM5wlu9JUz1kx8GyHSZROLyW9Ewxj/6gLOEbzTDVKf5plze3jgQuQwZihOqIgNfbcB5wjOP98qxnI5MabYpodUvS1aYEqg0JTVm6/UliAzCpoYQL2k6eFAyiUImBFYM/BX50mG4EwT8+H4Tct9OMkNcQkScIyGH9aTDME7vWvGqqmCytLkZfdnAiNXGiQwStJ3awUkSGgCx6CHPsIlLAFAw46QmCqNBO/0TjCZRx+nbEc3hPWcsAQAWFKIFYF4AY6hx6vUlC0+argMWvM6MQKAoxeBGBfSEQEuB0eg+WkM6xBRAhRBG0ci9JMmcA1bgOxt3eVsUECHiEsADbtCRj8poTe65uhCcxWVe5fkOOMQzKdxAnQkvqY3SuiZYhBPYsDg4ss6EgSxIAG+9J2eKcEgO7Jr4PclKsjUyilB4cVdIICrMfOZ3Oj6xBgJ+GiKpT69kNITmKYXAJTOT1ZjCwQFYey0pjfyTu8RDaVGQ2KbOgKlc43uz49tvbKFe0kCzlh+pxmhWcSHxGHr9WZVtKuvNf5daSmdzZcIYMXaIqOEJqIJ+5CrA6qzgZQSg7Ttc9YSgaxYIxJKoiYYtBJDI0tS9x69ROCMQOgrCTupkQDzqfhnBGgE8koJvdfhMC4xTZA0JRMC/aQEoFasvlPyv29tMApA9M3KSEV5+5yKMBLab78IhlkdzNSY7C127NQFYrHL+28velFRY6iRRIWdCGDbtwvNQC1DYMsyLfod0I3UB1mLcBx3OiovpaxYOBchogRFzphYE0ylkWJGDiWI9PKiQCzUuziBxoRqCHbhaikOKQgTzrJuvAgm2oaIE6D/LxLAy94nbOGbMlGRavckwe4hAWw9g8xdSVB5VfUuhSj70+YYzxAggz09FasGMC0Vuq4DHXIIAxUtdCxlur+UmPxVc1RoKr7bPXka8UaOuqmFIun+kBIT+buiwKELFLLv2UWUzrlpPNA8RElsda7ZUXOlFA5ZfJOgbFkKwQVaPFU4bA/C9O9qJ7mZ3pgxBtrB2MK3NnO4VPEnluwcSuygMRRypkAqrrXmClXlU+BlcgDpYZNdNF1bYLBZW7DKHM995cf2cIU8wr3BDC5dRwuORerebxDLHbh1vxfX/03hC06sazG4+APaKZBPPGlYSV3JjBX9sQVX10BvqawzhZVknAiL/nsRaX1ReNecSsLGCchC5sx40su+63AGcG1LFm28OgcyFg4P7xpbP0NHad94xVtH0Z3wZR0pOMXJFtNAuHWtY7z57W3n3CUA2dqzb9fp9/DNLz1HdJR23ldYhw9ix4hREtlPZlZd+x47gGw7wxU6djxAO1fMNdrjkc/gAGKPUF1JdCi7YgbAIj2FhftvOZpCguqPUMFD4MC15e+FlsKcWO3xZzsM6OEh0J3DR8dY5TOEyWk67KIOnYVGAW2PsefYQbzLEABydYxa2ML72EDq8UHciTCwwiDHS7JgYQufkt62PvCno4TpMKTLEKYU/57OSGbAOFfY4qUuY0yHIWacc+1OCeW+63pR/kiSGMCkpDLdp77dMOMcYwE/8RoNpMrLoI4XuwWGQrkWqWmluPSRNhtI0dhIDTW8w1FqsHWQvLGG8ynJwI/U3Nzx4VAQ5IkdRcBRpapZ65TiU5JjCwwFF8aaUIgjy6fLEKkq1vRNs09JWH6CY026MJgFgJw1ul9F4f6pxh1DHyBdSooOZnG0XERGywBS1IzVmpsekuu6YSsy2R/5hIWjZRkaLZvhOD5m7ufG1iLHZVPT4NYR938Tq/iUZJ6Q+KlsP5hFxMf7lqJQXOd5rk8qtPwqjjhlWxrvGwZcgMwXFB0KKUNLQQPBHy0oOobZiuU5SFyxtEsrFhpbEj2FZ5ZElmG+5noKT625jJZmi7onIM3y8IlFHTK8T1eND1Go51eNGA//7bLU7Gz/Zt2r/nbdSyn9QTO/sK6eXlj/nG9iJ5E8wGjlTuIrd2J2/n+/cjeWMJcG7KkvcGlAdZcG2n9yaQAtEbj2kGuy2xGdz689JNGbFQ8ubmTrO/D4xQ3+Ly5uGCnc1ZNCnMjv8dWT3+Qkin959QTxecMF98LlmQ9zu2YBD27noBg3u9P7M7z+88d89P7E9Z//A/47rxAGtrsWAAAAAElFTkSuQmCC";
 
   /* ===================================================================== */
@@ -377,6 +449,22 @@
 
   F.forEach(k => { $(k).addEventListener("input", render); $(k).addEventListener("change", render); });
   $("tel").addEventListener("input", () => { telTouched = $("tel").value.trim() !== ""; });
+  /* Met en forme les numéros belges à la sortie du champ : 0470123456 → 0470 12 34 56 */
+  function fmtBE(v) {
+    const raw = v.trim(); if (!raw) return raw;
+    let d = raw.replace(/[^\d+]/g, ""), pre = "0";
+    if (d.startsWith("+32")) { d = d.slice(3); pre = "+32 "; } else if (d.startsWith("0032")) { d = d.slice(4); pre = "+32 "; }
+    else if (d.startsWith("0")) d = d.slice(1); else return raw;
+    if (/\D/.test(d)) return raw;
+    const g = (x, ...n) => { const out = []; let i = 0; for (const k of n) { out.push(x.slice(i, i + k)); i += k; } return out.join(" "); };
+    if (/^4\d{8}$/.test(d)) return pre + g(d, 3, 2, 2, 2);          // GSM : 0470 12 34 56
+    if (/^[2349]\d{7}$/.test(d)) return pre + g(d, 1, 3, 2, 2);     // zone à 1 chiffre : 02 123 45 67
+    if (/^[1-9]\d{7}$/.test(d)) return pre + g(d, 2, 2, 2, 2);      // zone à 2 chiffres : 085 84 14 70
+    return raw;
+  }
+  ["tel", "gsm"].forEach(id => $(id).addEventListener("blur", () => {
+    const f = fmtBE($(id).value); if (f !== $(id).value) { $(id).value = f; render(); }
+  }));
   $("impl").addEventListener("change", () => {
     // Le numéro suit l'implantation tant que la personne ne l'a pas personnalisé
     const isStandard = IMPL.some(i => i.tel === $("tel").value.trim());

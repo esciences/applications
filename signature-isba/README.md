@@ -8,14 +8,23 @@ Petit outil web (une seule page HTML, aucune dépendance) qui permet à chaque m
 | --- | --- |
 | `index.html` | Le générateur (formulaire, aperçu clair/sombre, copie, téléchargement `.htm`, guide d'installation) |
 | `logo_ISBA_signature.png` | Logo allégé (240 × 240 px, ±8 Ko) inséré dans les signatures |
-| `separateur.png` | Barre verticale arrondie (dégradé bleu ciel → bleu marine) placée entre le logo et le texte |
+| `separateur.png` | Barre verticale arrondie entre le logo et le texte (modèle « duo » : bleu marine + bleu ciel) |
+| `separateurs/` | Les trois modèles de barre disponibles : `unie.png`, `duo.png`, `points.png` |
 | `favicon.png` | Icône de l'onglet du navigateur |
 
 ## La signature
 
-Logo centré à gauche, barre arrondie en dégradé, puis nom, fonction, nom de l'école en petites capitales, implantation, et coordonnées alignées avec des étiquettes (TÉL, GSM, MAIL, WEB). Le GSM et le mail sont facultatifs : leur ligne disparaît s'ils sont vides.
+Logo centré à gauche, barre arrondie bicolore, puis nom, fonction, nom de l'école en petites capitales, implantation, et coordonnées alignées avec des étiquettes (TÉL, GSM, MAIL, WEB). Le GSM et le mail sont facultatifs : leur ligne disparaît s'ils sont vides.
 
 La barre arrondie est une image : c'est la seule façon d'obtenir des bouts arrondis dans Outlook classique, qui ignore `border-radius`.
+
+### Changer de barre
+
+Remplacez `separateur.png` par un des fichiers du dossier `separateurs/`, en gardant le nom `separateur.png`. Comme l'image est chargée depuis GitHub Pages, **toutes les signatures déjà installées se mettent à jour toutes seules**, sans que personne ne doive recoller sa signature. (Même principe pour le logo.)
+
+### Numéros de téléphone
+
+Les numéros belges sont mis en forme automatiquement quand on quitte le champ : `0470123456` devient `0470 12 34 56`, `085841470` devient `085 84 14 70`.
 
 ## Mise en ligne sur GitHub Pages
 
